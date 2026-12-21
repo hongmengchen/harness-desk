@@ -1,0 +1,85 @@
+[
+  {
+    "id": "argo-token",
+    "name": "Argo Token",
+    "version": "2.0.1",
+    "sha256": "0b0835cbc3012032664edca57bafbb7fd5e3f6c14ee57f39807efa69ed91c39f",
+    "permissions": [],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": false,
+    "notes": "限制可选版本查询等待时间，拒绝重定向和异常响应。"
+  },
+  {
+    "id": "kube-token",
+    "name": "Kube Token",
+    "version": "2.0.1",
+    "sha256": "b8347b531563c9f4538af69c488c5eecf653d461b879928ca707f636228ad4ec",
+    "permissions": [],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": false,
+    "notes": "后台探测设置总时限，取消时释放连接，识别不完整响应。"
+  },
+  {
+    "id": "npm-token",
+    "name": "npm Token",
+    "version": "2.0.1",
+    "sha256": "e87d18d564bb56c169f12346bddb5e5208b9fdcd17d0dc31fa93777a99a2251f",
+    "permissions": [],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": false,
+    "notes": "并发检查凭据并保持显示顺序，避免检查中断时误报成功。"
+  },
+  {
+    "id": "skill-stats",
+    "name": "Skill Stats",
+    "version": "2.0.1",
+    "sha256": "06cfa63c5ede03178e1fc4545b33586528a6817925664f31452910da517a0cb9",
+    "permissions": [
+      "history",
+      "filesystem",
+      "copy"
+    ],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": true,
+    "notes": "复用读取缓冲区和压缩日志解码器，减少扫描内存分配，精简统计服务。"
+  },
+  {
+    "id": "harness-sessions",
+    "name": "Harness Sessions",
+    "version": "2.0.1",
+    "sha256": "030177d33c2fbd019c417493c355c4f6ea272c1934b1385581110574810cf686",
+    "permissions": [
+      "history",
+      "dialogs",
+      "git",
+      "copy",
+      "external"
+    ],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": true,
+    "notes": "按需查询 Codex 归档，减少重复路径解析和 Antigravity 大记录占用。"
+  },
+  {
+    "id": "git-branch-manager",
+    "name": "Git Branch Manager",
+    "version": "2.0.1",
+    "sha256": "99ae50501079023cbc35bf44e4aff7fa16642ecd12cdeb1d43e00223fc53c06b",
+    "permissions": [
+      "git",
+      "filesystem",
+      "dialogs",
+      "external",
+      "trash",
+      "copy"
+    ],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": true,
+    "notes": "按路径补齐旧版关注仓库，关闭新增项的同步和清理，批量读取 reflog。"
+  }
+]
