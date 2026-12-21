@@ -9,7 +9,7 @@ publish = false
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-harness-desktop = { git = "https://github.com/hongmengchen/harness-core.git", rev = "ddd8692" }
+harness-desktop = { git = "https://github.com/hongmengchen/harness-core.git", rev = "ddd869258cf2185c9aaa9fdeee120df8fd015814" }
 tauri = { version = "2", features = ["protocol-asset"] }
 hd-pty = { path = "pty" }
 serde_json = "1"
