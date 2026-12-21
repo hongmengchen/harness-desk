@@ -96,6 +96,7 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
       <div className="grow"><strong>Harness Desk</strong> <small>v{version}</small>
         <p role="status">{busy === 'update' ? '正在检查并准备更新…' : update || '插件版本可在插件中心单独管理。'}
           {updateStatus?.percent !== undefined && `（${updateStatus.percent}%）`}</p>
+        {updateStatus?.percent !== undefined && <progress className="update-progress" aria-label="应用更新进度" max={100} value={updateStatus.percent}/>} 
       </div>
       <button disabled={!!busy || ['checking','downloading','installing'].includes(updateStatus?.state || '')} onClick={() => run('update', async () => {
         setUpdate(await invoke('hd_update') || '服务未返回更新信息。')

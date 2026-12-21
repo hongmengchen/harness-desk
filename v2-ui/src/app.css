@@ -84,6 +84,7 @@ main { display: flex; flex-direction: column; min-height: 0; min-width: 0 }
 .page-title { margin-bottom: 16px }
 .setting { gap: 16px; min-height: 54px; padding: 12px 0; border-bottom: 1px solid var(--line) }
 .setting p { font-size: 12px }
+.update-progress { display: block; width: 100%; height: 6px; accent-color: var(--accent) }
 .segments { gap: 2px; border-radius: 8px; background: var(--panel); padding: 3px; border: 1px solid var(--line) }
 .segments button { border-color: transparent; background: transparent; color: var(--muted) }
 .segments button[aria-pressed=true] { background: var(--base); color: var(--ink); box-shadow: 0 1px 3px #0002 }
