@@ -10,7 +10,7 @@ import { PluginFrame } from './PluginFrame'
 import { Plugins, indexPlugins } from './Plugins'
 import { Preferences } from './Preferences'
 import { Dialog, Notice, type Run } from './shared'
-import { errorText, invoke, subscribe, type Alert, type Entry, type Focus, type Plugin, type State } from './host'
+import { errorText, invoke, subscribe, type Alert, type Entry, type Focus, type Plugin, type State, type UpdateStatus } from './host'
 
 type Page = 'terminal' | 'plugins' | 'settings' | `tool:${string}`
 type Message = Alert & { key: number; time: string; unread: boolean }
@@ -71,6 +71,7 @@ export function App() {
   const [incoming, receive] = useState<Focus>()
   const [initial, manage] = useState('')
   const [update, setUpdate] = useState('')
+  const [updateStatus, setUpdateStatus] = useState<UpdateStatus>()
   const [revision, reload] = useState<Record<string, number>>({})
   const directory = useDirectory(!!state)
   const foreground = useSyncExternalStore(watchVisibility, visible)
@@ -127,8 +128,12 @@ export function App() {
       request({ ...launch, reuse: true })
       visit('terminal')
     }, fail)
+    const updater = subscribe('hd-update', status => {
+      setUpdateStatus(status)
+      setUpdate(status.message)
+    }, fail)
     void run('load', load)
-    return () => { alerts.stop(); focus.stop(); resume.stop() }
+    return () => { alerts.stop(); focus.stop(); resume.stop(); updater.stop() }
   }, [])
   useEffect(() => {
     document.documentElement.style.colorScheme =
@@ -223,7 +228,7 @@ export function App() {
             active={p.id === current?.id} foreground={foreground} project={project} theme={state.settings.theme} focus={focus}/>)}
         <Console usage={usage} active={active === 'terminal'} request={terminal} cwd={cwd} tools={enabled} count={count}/>
         {active === 'plugins' && <Plugins usage={usage} key={initial} {...actions} {...directory} index={index} initial={initial} plugins={tools} open={open}/>}
-        {active === 'settings' && <Preferences {...actions} settings={state.settings} update={update} setUpdate={setUpdate}
+        {active === 'settings' && <Preferences {...actions} settings={state.settings} update={update} setUpdate={setUpdate} updateStatus={updateStatus}
           changed={settings => set(previous => previous && { ...previous, settings })}/>}
       </div>
     </main>

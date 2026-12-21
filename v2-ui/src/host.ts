@@ -34,6 +34,16 @@ export interface Alert extends Focus { title: string; message: string }
 export interface PtyEvent { id: string; bytes?: number[]; exit?: boolean }
 export interface ImportSource { id: string; name: string; count: number; unit?:string; paths?:string[] }
 export interface Check { status: string; message: string }
+export interface UpdateStatus {
+  state: 'checking' | 'available' | 'downloading' | 'installing' | 'ready' | 'latest' | 'canceled' | 'error'
+  message: string
+  version?: string
+  body?: string
+  downloaded?: number
+  total?: number
+  percent?: number
+  retryable?: boolean
+}
 export interface Launch { program: string; args: string[]; cwd: string }
 type Id = { id: string }
 type Size = { cols: number; rows: number }
@@ -47,6 +57,7 @@ type Commands = {
   hd_settings: [{ settings: Settings }, unknown]
   hd_select_folder: [undefined, string | null]
   hd_check: [Id, Check]
+  hd_update_check: [undefined, { available: boolean; version?: string; body?: string }]
   hd_update: [undefined, string]
   hd_catalog: [undefined, Entry[]]
   hd_install: [Id & { version: string }, unknown]
@@ -68,6 +79,7 @@ type Events = {
   'hd-focus': Focus
   'hd-resume': unknown
   'hd-pty': PtyEvent
+  'hd-update': UpdateStatus
 }
 type Stop = () => void
 declare global {

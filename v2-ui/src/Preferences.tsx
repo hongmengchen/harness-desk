@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { Download, Monitor, Moon, RefreshCw, Sun } from 'lucide-react'
-import { invoke, type ImportSource, type LegacyApp, type Settings } from './host'
+import { invoke, type ImportSource, type LegacyApp, type Settings, type UpdateStatus } from './host'
 import { logo } from './brand'
 import { Dialog, Notice, Switch, type Actions } from './shared'
 import { version } from '../package.json'
 
 type Props = Actions & {
   settings: Settings; update: string; setUpdate: (message: string) => void
+  updateStatus?: UpdateStatus
   changed: (settings: Settings) => void
 }
 
-export function Preferences({ settings, changed, update, setUpdate, busy, run, error }: Props) {
+export function Preferences({ settings, changed, update, setUpdate, updateStatus, busy, run, error }: Props) {
   const [preview, show] = useState<ImportSource[]>()
   const [selected, select] = useState<string[]>([])
   const [imported, report] = useState('')
@@ -93,11 +94,13 @@ export function Preferences({ settings, changed, update, setUpdate, busy, run, e
     <div className="setting row">
       <img src={logo} width={36} alt=""/>
       <div className="grow"><strong>Harness Desk</strong> <small>v{version}</small>
-        <p role="status">{busy === 'update' ? '正在后台检查…' : update || '插件版本可在插件中心单独管理。'}</p>
+        <p role="status">{busy === 'update' ? '正在检查并准备更新…' : update || '插件版本可在插件中心单独管理。'}
+          {updateStatus?.percent !== undefined && `（${updateStatus.percent}%）`}</p>
       </div>
-      <button disabled={!!busy} onClick={() => run('update', async () => {
+      <button disabled={!!busy || ['checking','downloading','installing'].includes(updateStatus?.state || '')} onClick={() => run('update', async () => {
         setUpdate(await invoke('hd_update') || '服务未返回更新信息。')
-      })}><RefreshCw className={busy === 'update' ? 'spin' : ''}/>检查更新</button>
+      })}><RefreshCw className={busy === 'update' || ['checking','downloading','installing'].includes(updateStatus?.state || '') ? 'spin' : ''}/>
+        {updateStatus?.state === 'error' ? '重试更新' : updateStatus?.state === 'ready' ? '已准备重启' : '检查更新'}</button>
     </div>
     <p className="credits">砚青 · Yanqing © hongmengchen　CC BY 4.0</p>
     {preview && <Dialog title="从旧版导入" busy={!!busy} close={() => show(undefined)}>
