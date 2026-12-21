@@ -2,9 +2,9 @@
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "1.10.0",
+    "version": "2.0.1",
     "description": "分支、同步和工作区变更",
-    "sha256": "cd27b609c7709bd18bd86a10089c1ee8f296e802c5c72863919edc1f67b558f2",
+    "sha256": "99ae50501079023cbc35bf44e4aff7fa16642ecd12cdeb1d43e00223fc53c06b",
     "builtin": true,
     "contributes": {
       "label": "分支",
@@ -22,14 +22,14 @@
       "links": [],
       "linkedCleanup": 1
     },
-    "notes": "## 新增\r\n\r\nAgent 可以通过 CLI 添加仓库、指定同步分支、启动或停止定时同步，也可以执行一次同步检查。\r\n\r\n## 改进\r\n\r\n跨仓库清理按经过验证的仓库身份关联重命名后的独立克隆，并展示工作树、忽略文件、合并请求和领先提交的审查证据。\r\n\r\n计划和执行逐项复核引用、默认分支、占用及合并请求；部分步骤失败时分别记录已完成、跳过和失败的操作。\r\n\r\n## 修复\r\n\r\n修复本地主线落后时计划与 Git 安全删除基准不一致，以及本地和远程清理范围与实际引用不一致的问题。\r\n\r\n## 兼容性\r\n\r\n旧版清理计划需要重新生成；身份或工作树活动状态无法确认时继续保留。GitHub 和 GitLab 身份校验分别使用已登录的 gh 和 glab。升级前请退出使用旧版后台的独立应用和 Harness Desk 插件。"
+    "notes": "Harness Desk v2.0.1 official plugin, Windows x64, plugin protocol v2."
   },
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "1.24.0",
+    "version": "2.0.1",
     "description": "本地 Codex、Claude Code 与 Antigravity 会话",
-    "sha256": "707d762762174dd37edb7ceda691049acab263ac7676b2120a8b66392aa95e0e",
+    "sha256": "030177d33c2fbd019c417493c355c4f6ea272c1934b1385581110574810cf686",
     "builtin": true,
     "contributes": {
       "label": "会话",
@@ -64,14 +64,14 @@
       ],
       "linkedCleanup": 1
     },
-    "notes": "## 改进\r\n\r\n加快长会话的日志定位。短行密集时使用 Rust WebAssembly 批量查找换行位置，长行使用原生字节搜索。\r\n\r\n优化项目分组和多层子会话的构建，减少反复遍历。\r\n\r\n## 兼容性\r\n\r\n无需安装 Rust。加速模块不可用时自动切换到 Node 原生搜索。保留笔记、置顶和原始会话数据。\r\n\r\n作为插件使用时需要 Harness Desk 1.12.0 或更高版本。旧版用户请先更新宿主。"
+    "notes": "Harness Desk v2.0.1 official plugin, Windows x64, plugin protocol v2."
   },
   {
     "id": "skill-stats",
     "name": "Skill Stats",
-    "version": "0.9.0",
+    "version": "2.0.1",
     "description": "本地技能使用趋势、安装来源与公开仓库的个人技能预览",
-    "sha256": "77de6e4f25716b5a3696eaecaf12a447677e2cc1fb9ddd185c469f67bbb4f692",
+    "sha256": "06cfa63c5ede03178e1fc4545b33586528a6817925664f31452910da517a0cb9",
     "builtin": true,
     "contributes": {
       "events": [
@@ -87,14 +87,14 @@
         "session"
       ]
     },
-    "notes": "## 新增\n\n新增「我的技能」视图，可绑定公开 GitHub 仓库，按名称、说明和路径搜索技能，并预览默认分支上的 SKILL.md。\n\n## 改进\n\n列表和正文来自同一个仓库快照，并显示读取时间及可识别的提交。刷新失败时保留当前内容，绑定新仓库成功后才替换原绑定。\n\n## 兼容性\n\n仅支持公开 GitHub 仓库和 SKILL.md，暂不支持私有仓库、Git LFS 技能文件、编辑及发布。绑定、刷新及每次启动后首次打开已绑定的视图时会访问 GitHub；不会上传会话、安装技能或修改本机技能文件。"
+    "notes": "Harness Desk v2.0.1 official plugin, Windows x64, plugin protocol v2."
   },
   {
     "id": "argo-token",
     "name": "Argo Token",
-    "version": "0.2.7",
+    "version": "2.0.1",
     "description": "管理 Argo CD 服务器和只读凭据",
-    "sha256": "70e634487b54fa23b450700c5914fea5bd4e6cd318b627ccce115e9924559b92",
+    "sha256": "0b0835cbc3012032664edca57bafbb7fd5e3f6c14ee57f39807efa69ed91c39f",
     "builtin": false,
     "nativeTui": true,
     "contributes": {
@@ -108,14 +108,14 @@
         "assistant"
       ]
     },
-    "notes": "## 改进\n\n统一 Argo Token 在独立终端和 HD 中的入口与状态提示。\n\n将界面显示与配置保存分开处理，构建时核对程序和插件版本。\n\n## 兼容性\n\n沿用原有凭据配置和手动换新流程。多平台命令通过 npm 分发，HD 用户可独立更新插件。"
+    "notes": "Harness Desk v2.0.1 official plugin, Windows x64, plugin protocol v2."
   },
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "0.9.8",
+    "version": "2.0.1",
     "description": "管理本地 kubeconfig 凭据",
-    "sha256": "5ef3cabaf93dd8cd0314dd1593eca16951da27ec3fca39bdb33424036ec2ed13",
+    "sha256": "b8347b531563c9f4538af69c488c5eecf653d461b879928ca707f636228ad4ec",
     "builtin": false,
     "nativeTui": true,
     "contributes": {
@@ -129,14 +129,14 @@
         "assistant"
       ]
     },
-    "notes": "## 改进\n\n统一终端入口和到期提醒状态，拆分刷新、键盘操作与结果展示逻辑。\n\n与 npm Token 共用下载校验模块，核验 npm 包完整性及平台程序。\n\n## 兼容性\n\n保留原有 kubeconfig、Vault 登录和手动换新流程。多平台命令通过 npm 分发，HD 用户可独立更新插件。"
+    "notes": "Harness Desk v2.0.1 official plugin, Windows x64, plugin protocol v2."
   },
   {
     "id": "npm-token",
     "name": "npm Token",
-    "version": "0.9.4",
+    "version": "2.0.1",
     "description": "私有依赖诊断、GitLab 凭据轮换与 npm 登录",
-    "sha256": "c2600d482b80a2f4c3d118bf28d50134f29f1083881d96bdc0cb9499b01e2e9c",
+    "sha256": "e87d18d564bb56c169f12346bddb5e5208b9fdcd17d0dc31fa93777a99a2251f",
     "builtin": false,
     "nativeTui": true,
     "contributes": {
@@ -151,6 +151,6 @@
         "assistant"
       ]
     },
-    "notes": "## 改进\n\n将认证条目展示、按键响应和后台检查结果分开处理，统一终端入口。\n\n与 Kube Token 共用下载校验模块，核验 npm 包完整性及平台程序。\n\n## 兼容性\n\n保留现有 .npmrc、官方 npm 登录和 glab 登录方式。多平台命令通过 npm 分发，HD 用户可独立更新插件。"
+    "notes": "Harness Desk v2.0.1 official plugin, Windows x64, plugin protocol v2."
   }
 ]
