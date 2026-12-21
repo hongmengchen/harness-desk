@@ -2,41 +2,41 @@
   {
     "id": "argo-token",
     "name": "Argo Token",
-    "version": "2.0.0-beta.2",
-    "sha256": "fb0a3d0f6aad1f37af48483ce693c665f3264a45c764bae148a42e1d0a013c5d",
+    "version": "2.0.0-beta.4",
+    "sha256": "d30e69bb10fd4b76828b20a32f1500721988c0decedd73daf8c789218757b22e",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "限制可选版本查询等待时间，拒绝重定向和异常响应。"
+    "notes": "native token plugin, beta4"
   },
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.0-beta.2",
-    "sha256": "fe06c42ad5f864b32a3ed9ce10a391fc80b0121f84ed216ea2642415c3cd4e48",
+    "version": "2.0.0-beta.4",
+    "sha256": "6ebff4cb3af00dfd4d6da606b0ef6fe2506fbc9fcf98c50fc1650eaaca06d1d3",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "后台探测设置总时限，取消时释放连接，识别不完整响应。"
+    "notes": "native token plugin, beta4"
   },
   {
     "id": "npm-token",
     "name": "npm Token",
-    "version": "2.0.0-beta.2",
-    "sha256": "f34bfc7a685daa3fe44a5effaf3b3b11d8b63444db41f15beba6045d5c730642",
+    "version": "2.0.0-beta.4",
+    "sha256": "3d21f48036d1876913660d2c840036a5fc741ff94593962ec057ac8fe75ccf5f",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "并发检查凭据并保持显示顺序，避免检查中断时误报成功。"
+    "notes": "native token plugin, beta4"
   },
   {
     "id": "skill-stats",
     "name": "Skill Stats",
-    "version": "2.0.0-beta.3",
-    "sha256": "f7c193366a035fe088ac36d74f3cdc621d5e1c8173ce0c7d2f45da6625321b5d",
+    "version": "2.0.0-beta.4",
+    "sha256": "1c7351a89f185f360838d8c039cf11005c1a56dafcfb498721805da8fd13ca28",
     "permissions": [
       "history",
       "filesystem",
@@ -45,13 +45,13 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "复用读取缓冲区和压缩日志解码器，减少扫描内存分配，避免缓存截断记录。精简统计服务。"
+    "notes": "Rust/Tauri host and optimized statistics worker, beta4"
   },
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.0-beta.3",
-    "sha256": "e5a51b8e9d4179ce6793ca0b9881ccf1891bdc39bc09f4b1d848a529bbcf80a9",
+    "version": "2.0.0-beta.4",
+    "sha256": "946e98b4afb67523aea4d4c68c047baae3d4f226d52809255308f5287c45145d",
     "permissions": [
       "history",
       "dialogs",
@@ -62,13 +62,13 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "按需查询 Codex 归档，减少重复路径解析和 Antigravity 大记录占用。Rust 直接连接共享后台。"
+    "notes": "Rust/Tauri host and native session service, beta4"
   },
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.0.0-beta.3",
-    "sha256": "c6fdbae7b0133edded64a2d2fa4228a21a22e30eabcd0691ed7929989a55e93d",
+    "version": "2.0.0-beta.4",
+    "sha256": "25cf8406928a6221d2af0b07292b0040775d358dc9984af65d6f22c1b0c02106",
     "permissions": [
       "git",
       "filesystem",
@@ -80,6 +80,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "按路径补齐旧版关注仓库，新增项关闭同步和清理。批量读取 reflog，减少 Git 子进程，Rust 直连共享后台。"
+    "notes": "Rust/Tauri host and native Git service, beta4"
   }
 ]
