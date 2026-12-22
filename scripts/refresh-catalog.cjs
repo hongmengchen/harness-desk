@@ -9,16 +9,15 @@ async function latest(id,beta){
   const headers={Accept:'application/vnd.github+json'}
   if(process.env.GH_TOKEN)headers.Authorization='Bearer '+process.env.GH_TOKEN
   for(let attempt=0;attempt<3;attempt++){
-    const response=await fetch('https://api.github.com/repos/hongmengchen/' + id + (beta?'/releases?per_page=50':'/releases/latest'),{
+    const response=await fetch('https://api.github.com/repos/hongmengchen/' + id + '/releases?per_page=50',{
       headers,redirect:'error',signal:AbortSignal.timeout(30000)
     })
     if(response.ok){
       const rows=await response.json()
       const valid=r=>!r.draft&&r.prerelease===beta&&semver.valid(r.tag_name)&&!!semver.prerelease(r.tag_name)===beta&&
+        semver.major(r.tag_name)<2&&
         (!beta||/^v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$/.test(r.tag_name))
-      if(beta)return rows.filter(valid).sort((a,b)=>semver.rcompare(a.tag_name,b.tag_name))[0]
-      if(!valid(rows))throw Error('Invalid stable release')
-      return rows
+      return rows.filter(valid).sort((a,b)=>semver.rcompare(a.tag_name,b.tag_name))[0]
     }
     if(attempt===2||![429,500,502,503,504].includes(response.status)){
       throw Error('Cannot read release '+id+' (HTTP '+response.status+')')
