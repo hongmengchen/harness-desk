@@ -2,35 +2,35 @@
   {
     "id": "argo-token",
     "name": "Argo Token",
-    "version": "2.0.1",
-    "sha256": "0b0835cbc3012032664edca57bafbb7fd5e3f6c14ee57f39807efa69ed91c39f",
+    "version": "2.0.2",
+    "sha256": "8acab10cc5ed3e6dd3f466d5fb03059e4564cfed7bb6b2dc9234c7866044c55d",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "限制可选版本查询等待时间，拒绝重定向和异常响应。"
+    "notes": "新增原生 hd-service 后台服务与 GUI 面板，在 HD 中直接打开图形界面管理凭据。"
   },
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.1",
-    "sha256": "b8347b531563c9f4538af69c488c5eecf653d461b879928ca707f636228ad4ec",
+    "version": "2.0.2",
+    "sha256": "9e1e415b296a6725eab5e9bed6e8971667943b79ef4697028fb8d991192ed3c4",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "后台探测设置总时限，取消时释放连接，识别不完整响应。"
+    "notes": "新增原生 hd-service 后台服务与 GUI 面板，支持可视化查看、替换、验证 kubeconfig 与 Vault 检查。"
   },
   {
     "id": "npm-token",
     "name": "npm Token",
-    "version": "2.0.1",
-    "sha256": "e87d18d564bb56c169f12346bddb5e5208b9fdcd17d0dc31fa93777a99a2251f",
+    "version": "2.0.2",
+    "sha256": "381ad67de64750e075bc906f8b42a6493d198776f012254a1f",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "并发检查凭据并保持显示顺序，避免检查中断时误报成功。"
+    "notes": "新增原生 hd-service 后台服务与 GUI 面板，支持可视化检查、更新 .npmrc Token、自动换新开关与只读诊断。"
   },
   {
     "id": "skill-stats",
