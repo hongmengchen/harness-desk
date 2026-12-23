@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.9",
-    "sha256": "0a131379cc518983461d1750002e1bd68cc4d722afbf961fb3270c560b8daead",
+    "version": "2.0.10",
+    "sha256": "36db558843f2b15b5a35cf4251f23035795db803135835246f0e616aa040bbc3",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "左侧栏会话显示当前使用的模型名称（支持 Codex / Claude / Antigravity）。"
+    "notes": "修复右键复制图片与文本/引用到 Windows 剪贴板，消除 session.alerts 日志告警刷屏。"
   },
   {
     "id": "git-branch-manager",
