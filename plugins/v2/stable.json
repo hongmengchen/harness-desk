@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.10",
-    "sha256": "36db558843f2b15b5a35cf4251f23035795db803135835246f0e616aa040bbc3",
+    "version": "2.0.11",
+    "sha256": "c082385e30c1a179fb3b6f1240390c73bcf7c67a0cd869390280ece62fe9ab7a",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "修复右键复制图片与文本/引用到 Windows 剪贴板，消除 session.alerts 日志告警刷屏。"
+    "notes": "修复会话统计页（harness-overview）数据结构与实时状态脚注，并实现安全的外链打开（harness-open-link）。"
   },
   {
     "id": "git-branch-manager",
