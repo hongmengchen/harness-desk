@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.11",
-    "sha256": "c082385e30c1a179fb3b6f1240390c73bcf7c67a0cd869390280ece62fe9ab7a",
+    "version": "2.0.12",
+    "sha256": "3402bd80c8ec8d53dfe9023b967f8ce3f40e55c212596b4834b621dd721e5327",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "修复会话统计页（harness-overview）数据结构与实时状态脚注，并实现安全的外链打开（harness-open-link）。"
+    "notes": "笔记统一为单一 Live Preview 消除抖动，新增只读「阅读模式」开关。"
   },
   {
     "id": "git-branch-manager",
