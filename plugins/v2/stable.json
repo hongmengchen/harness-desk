@@ -44,7 +44,7 @@
     ],
     "protocol": 2,
     "platform": "win32-x64",
-    "builtin": true,
+    "builtin": false,
     "notes": "新增 LeaderboardCoup P0/P1/P2 安全体检引擎（来源准入、锁漂移、红旗文件与 IOC、四级风险分级、audit --json）与 ~/.cursor/skills 扫描。"
   },
   {
@@ -61,7 +61,7 @@
     ],
     "protocol": 2,
     "platform": "win32-x64",
-    "builtin": true,
+    "builtin": false,
     "notes": "修复会话统计页（harness-overview）数据结构与实时状态脚注，并实现安全的外链打开（harness-open-link）。"
   },
   {
@@ -79,7 +79,7 @@
     ],
     "protocol": 2,
     "platform": "win32-x64",
-    "builtin": true,
+    "builtin": false,
     "notes": "修复「开始定时同步」点击无反应，恢复同步运行状态、活动历史与定时检查。"
   }
 ]
