@@ -1,12 +1,21 @@
 import gt from 'semver/functions/gt'
 import valid from 'semver/functions/valid'
 import type { Usage } from './usage'
-import { useState, useSyncExternalStore } from 'react'
-import { ArrowRight, Check, ChevronRight, RefreshCw, Search, ShieldCheck } from 'lucide-react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { ArrowRight, Check, ChevronRight, Download, RefreshCw, Search, ShieldCheck } from 'lucide-react'
 import { Mark } from './brand'
 import { invoke, type Check as Result, type Entry, type Plugin } from './host'
 import { Dialog, Notice, Switch, type Actions } from './shared'
 import './plugins.css'
+
+const AUTO_UPDATE_KEY = 'hd-auto-update-plugins'
+
+function readAutoUpdate(): boolean {
+  try {
+    const raw = localStorage.getItem(AUTO_UPDATE_KEY)
+    return raw === null ? true : raw === 'true'
+  } catch { return true }
+}
 
 type Props = Actions & {
   usage: Usage
@@ -28,6 +37,12 @@ function newer(entry?: Entry, installed?: Plugin) {
   return !!next && !!current && gt(next, current)
 }
 
+function hasExtraPermissions(entry?: Entry, installed?: Plugin) {
+  if (!entry || !installed) return false
+  const current = new Set(installed.permissions ?? [])
+  return (entry.permissions ?? []).some(permission => !current.has(permission))
+}
+
 export function indexPlugins(plugins: Plugin[], catalog: Entry[]) {
   const entries = new Map(catalog.map(t => [t.id, t]))
   const installed = new Map(plugins.map(t => [t.id, t]))
@@ -41,31 +56,140 @@ type Operation = keyof typeof verbs
 const filters = ['已安装', '发现', '可更新'] as const
 type Filter = typeof filters[number]
 
+type BatchState = {
+  active: boolean
+  done: number
+  total: number
+  currentName: string
+  failed: { id: string; name: string; version: string }[]
+  message: string
+}
+
 export function Plugins(props: Props) {
   const { plugins, catalog, initial, checking, checked, catalogError, refresh, busy, run, open } = props
   const inUse = useSyncExternalStore(props.usage.subscribe, props.usage.snapshot)
   const [filter, choose] = useState<Filter>(initial === 'updates' ? '可更新' : '已安装')
   const [query, search] = useState('')
   const [selected, select] = useState(initial === 'updates' ? '' : initial)
+  const [autoUpdate, setAutoUpdate] = useState<boolean>(readAutoUpdate)
+  const [updatingId, setUpdatingId] = useState('')
+  const [doneIds, setDoneIds] = useState<Set<string>>(() => new Set())
+  const [batch, setBatch] = useState<BatchState | null>(null)
+  const attemptedAuto = useRef<Set<string>>(new Set())
   const { entries, installed, upgrades, updates } = props.index
   const list = filter === '已安装' ? plugins : filter === '发现' ? catalog : updates
   const results = list.filter(t => [t.id, t.name, installed.get(t.id)?.contributes?.label].join(' ')
     .toLowerCase().includes(query.trim().toLowerCase()))
   const selectedItem = selected && (installed.get(selected) || entries.get(selected))
+
+  const eligibleUpdates = updates.filter(p => {
+    const entry = entries.get(p.id)
+    return !!entry && !inUse.has(p.id) && !hasExtraPermissions(entry, p)
+  })
+
+  function toggleAutoUpdate(next: boolean) {
+    setAutoUpdate(next)
+    try { localStorage.setItem(AUTO_UPDATE_KEY, String(next)) } catch {}
+    if (next) attemptedAuto.current.clear()
+  }
+
+  async function installOne(id: string, version: string) {
+    setUpdatingId(id)
+    const ok = await run('plugin-update', () => invoke('hd_install', { id, version }), id)
+    setUpdatingId('')
+    if (ok) {
+      setDoneIds(prev => new Set(prev).add(id))
+      setTimeout(() => {
+        setDoneIds(prev => {
+          const next = new Set(prev)
+          next.delete(id)
+          return next
+        })
+      }, 2400)
+    }
+    return ok
+  }
+
+  async function updateBatch(targets: Plugin[], isAuto = false) {
+    if (!targets.length || batch?.active || busy) return
+    const failed: { id: string; name: string; version: string }[] = []
+    let done = 0
+    setBatch({ active: true, done: 0, total: targets.length, currentName: targets[0].name, failed: [], message: '' })
+    for (const p of targets) {
+      const entry = entries.get(p.id)
+      if (!entry) continue
+      if (isAuto) attemptedAuto.current.add(`${p.id}@${entry.version}`)
+      setBatch({ active: true, done, total: targets.length, currentName: p.name, failed, message: '' })
+      const ok = await installOne(p.id, entry.version)
+      if (!ok) failed.push({ id: p.id, name: p.name, version: entry.version })
+      done++
+    }
+    setBatch({
+      active: false,
+      done,
+      total: targets.length,
+      currentName: '',
+      failed,
+      message: failed.length
+        ? `已更新 ${done - failed.length} 个，${failed.length} 个失败`
+        : `${isAuto ? '已自动更新' : '已全部更新'} ${done} 个插件`
+    })
+  }
+
+  // Automatically download & install safe updates (unlocked, idle, no extra permissions).
+  useEffect(() => {
+    if (!autoUpdate || checking || batch?.active || busy) return
+    const pending = eligibleUpdates.filter(p => {
+      const entry = entries.get(p.id)
+      return entry && !attemptedAuto.current.has(`${p.id}@${entry.version}`)
+    })
+    if (pending.length > 0) {
+      void updateBatch(pending, true)
+    }
+  }, [autoUpdate, checking, eligibleUpdates.map(p => `${p.id}@${entries.get(p.id)?.version}`).join('|')])
+
+  const percent = batch && batch.total > 0 ? Math.round((batch.done / batch.total) * 100) : 0
+
   return <article className="page">
     <header className="page-title row">
       <div className="grow"><h1>插件中心</h1>
-        <p role="status">{checking ? '正在检查官方目录…' : checked ? '上次检查 ' + checked : '本地插件'}
+        <p role="status" className="tabular">{checking ? '正在检查官方目录…' : checked ? '上次检查 ' + checked : '本地插件'}
           {'　'}{plugins.filter(t => t.enabled).length} 个已启用</p>
       </div>
-      <button onClick={refresh} disabled={checking || !!busy}>
-        <RefreshCw className={checking ? 'spin' : ''}/>检查更新
-      </button>
+      <div className="row plugin-header-actions">
+        <label className="row auto-update-toggle" title="发现新版时自动下载并静默安装（跳过已锁定、运行中或新增权限的插件）">
+          <span>自动更新</span>
+          <Switch label="自动下载并安装最新插件" checked={autoUpdate} disabled={!!busy && !batch?.active}
+            change={toggleAutoUpdate}/>
+        </label>
+        {eligibleUpdates.length > 0 && <button className="primary plugin-action-btn" disabled={!!busy || !!batch?.active}
+          onClick={() => void updateBatch(eligibleUpdates, false)}>
+          <Download size={14}/>全部更新 ({eligibleUpdates.length})
+        </button>}
+        <button onClick={refresh} disabled={checking || !!busy}>
+          <RefreshCw className={checking ? 'spin' : ''}/>检查更新
+        </button>
+      </div>
     </header>
+    {batch && <section className={'plugin-progress-card' + (batch.failed.length ? ' has-error' : batch.active ? '' : ' is-done')} role="status">
+      <div className="row">
+        <strong className="grow">{batch.active
+          ? `正在更新 ${batch.currentName}…`
+          : batch.message}</strong>
+        <span className="tabular muted">{batch.done} / {batch.total}</span>
+        {!batch.active && batch.failed.length > 0 && <button className="plain accent"
+          onClick={() => {
+            const retryTargets = batch.failed.map(f => installed.get(f.id)).filter((p): p is Plugin => !!p)
+            void updateBatch(retryTargets, false)
+          }}>重试失败项</button>}
+        {!batch.active && !batch.failed.length && <button className="plain muted" onClick={() => setBatch(null)}>知道了</button>}
+      </div>
+      {batch.active && <div className="plugin-progress-track"><div className="plugin-progress-fill" style={{ width: `${Math.max(8, percent)}%` }}/></div>}
+    </section>}
     <Notice error={catalogError}/>
     <div className="filters row">
       {filters.map((label, i) => <button key={label} aria-pressed={filter === label} onClick={() => choose(label)}>
-        {label}<small>{[plugins, catalog, updates][i].length}</small>
+        {label}<small className="tabular">{[plugins, catalog, updates][i].length}</small>
       </button>)}
       <div className="grow"/>
       <label className="search row"><Search size={15}/><input type="search" value={query}
@@ -80,13 +204,18 @@ export function Plugins(props: Props) {
     {results.map(item => {
       const p = installed.get(item.id), entry = entries.get(item.id), upgrade = upgrades.has(item.id)
       const running = inUse.has(item.id)
+      const extraPerm = hasExtraPermissions(entry, p)
+      const isUpdating = updatingId === item.id
+      const isDone = doneIds.has(item.id)
+      const quickUpdate = !!p && upgrade && !p.locked && !running && !extraPerm && !!entry
       return <section key={item.id} className="plugin-item row">
         <Mark id={item.id} size={36}/>
         <div className="grow">
           <div className="row wrap"><strong>{item.name}</strong>{p?.builtin && <span className="tag">内置</span>}
             {p?.locked && <span className="tag">已锁定</span>}
+            {extraPerm && upgrade && <span className="tag tag-warn">新增权限</span>}
           </div>
-          <div className="row wrap meta">
+          <div className="row wrap meta tabular">
             <span>v{p?.version ?? item.version}</span>
             {upgrade && <span className="accent row"><ArrowRight size={13}/>v{entry?.version}</span>}
             {p && <span>{p.enabled ? '已启用' : '已停用'}</span>}
@@ -98,9 +227,15 @@ export function Plugins(props: Props) {
         {p?.enabled && <button className="plain open-tool" onClick={() => open(p)}>打开</button>}
         {p && <Switch label={'启用 ' + p.name} checked={p.enabled} disabled={!!busy || running}
           change={enabled => void run('toggle', () => invoke('hd_toggle', { id: p.id, enabled }), p.id)}/>}
-        <button className={!p || (upgrade && !p.locked && !running) ? 'primary' : ''}
+        {quickUpdate && entry && <button className="primary plugin-action-btn" disabled={!!busy}
+          onClick={() => void installOne(p.id, entry.version)}>
+          {isUpdating ? <><RefreshCw size={13} className="spin"/>更新中…</>
+            : isDone ? <><Check size={13}/>已更新</>
+            : <>更新</>}
+        </button>}
+        <button className={!p || (upgrade && !p.locked && !running && extraPerm) ? 'primary' : ''}
           onClick={() => select(item.id)} aria-label={'管理 ' + item.name}>
-          {!p ? '安装' : upgrade && !p.locked && !running ? '更新' : '管理'}<ChevronRight/>
+          {!p ? '安装' : extraPerm && upgrade ? '审核更新' : '管理'}<ChevronRight/>
         </button>
       </section>
     })}
@@ -131,7 +266,7 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
   return <Dialog title={name} close={close} busy={!!busy}>
     <div className="sheet-body">
       <div className="row"><Mark id={id} size={34}/><div className="grow"><strong>{id}</strong>
-        <p>{p ? (p.builtin ? '内置' : '已安装') + ' v' + p.version : '尚未安装'}
+        <p className="tabular">{p ? (p.builtin ? '内置' : '已安装') + ' v' + p.version : '尚未安装'}
           {entry && <span>　目录 v{entry.version}</span>}</p></div>
       </div>
       {p && <>
