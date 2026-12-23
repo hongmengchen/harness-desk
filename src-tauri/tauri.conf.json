@@ -1,6 +1,6 @@
 {
   "productName": "Harness Desk 2",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "identifier": "com.hongmengchen.v2.harness-desk",
   "build": {
     "frontendDist": "../v2-ui/dist"
@@ -15,7 +15,8 @@
         "height": 820,
         "minWidth": 860,
         "minHeight": 560,
-        "visible": true
+        "visible": true,
+        "dragDropEnabled": false
       }
     ],
     "security": {
