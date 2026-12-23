@@ -2,35 +2,35 @@
   {
     "id": "argo-token",
     "name": "Argo Token",
-    "version": "2.0.2",
-    "sha256": "8acab10cc5ed3e6dd3f466d5fb03059e4564cfed7bb6b2dc9234c7866044c55d",
+    "version": "2.0.3",
+    "sha256": "342b8a9ae1466034c76a89f1d862525c4164078b51f5e3f2414f22098906cbae",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "新增原生 hd-service 后台服务与 GUI 面板，在 HD 中直接打开图形界面管理凭据。"
+    "notes": "修复 HD iframe 沙箱拦截 form submit 导致「保存并验证」点击无反应的问题。"
   },
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.4",
-    "sha256": "f7a01ebc911007b4ffb0ac20aadb26922f7baa64bc20399378d9b743a85a8107",
+    "version": "2.0.5",
+    "sha256": "04611046608cc02c74d5dc6d7b75347260eba03c4dbc844947577856b29d9170",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "点击登录自动保存 Vault 表单配置，并在登录行下方内联显示连接与登录结果反馈。"
+    "notes": "修复 HD iframe 沙箱拦截 form submit 导致「保存配置」「登录 Vault」「手动替换并验证」点击无反应的问题。"
   },
   {
     "id": "npm-token",
     "name": "npm Token",
-    "version": "2.0.2",
-    "sha256": "381ad67de64750e075bc906f8b42a6493d198776f012254a1f",
+    "version": "2.0.3",
+    "sha256": "5ba8c07ecba029d80e1a2a8c6b7acedb83f8e3fb1504285f3b222aeac0118602",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "新增原生 hd-service 后台服务与 GUI 面板，支持可视化检查、更新 .npmrc Token、自动换新开关与只读诊断。"
+    "notes": "修复 HD iframe 沙箱拦截 form submit 导致「更新 Token」点击无反应的问题。"
   },
   {
     "id": "skill-stats",
