@@ -1566,7 +1566,7 @@ dependencies = [
 
 [[package]]
 name = "harness-desk-v2"
-version = "2.0.6"
+version = "2.0.7"
 dependencies = [
  "harness-desktop",
  "hd-pty",
