@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.7",
-    "sha256": "d0c2967e2154f3a1ecd360c9e523784944e28470b818dd1961ddc9a85a906d89",
+    "version": "2.0.8",
+    "sha256": "0eb479fda13d373a7ea1f96932b5c08bcb01d7c3fd6c574c3976985194729750",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "常驻显示「从 Vault 刷新 Token」手动按钮与「过期前自动刷新」开关。"
+    "notes": "Vault 配置表单对齐 TUI：主表单保留必要字段与请求参数，高级选项默认折叠。"
   },
   {
     "id": "npm-token",
