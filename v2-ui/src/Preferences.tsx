@@ -60,15 +60,17 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
     {boolean('autostart', '开机自启', '登录系统时启动 Harness Desk。')}
     {boolean('pet', '桌面助手 · 砚青', '显示悬浮助手。收到提醒时，点击砚青可前往对应工具。')}
     <h3>数据迁移</h3>
-    <div className="setting row"><div className="grow">
-      <strong>从旧版导入</strong><p>按路径补齐关注仓库，其他数据按文件导入。保留新版已有设置。</p>
+    <div className="setting row wrap"><div className="grow">
+      <strong>旧版数据迁移与卸载</strong>
+      <p>从旧版导入仓库、笔记与配置（保留新版已有设置）；核对无误后可检查并卸载旧版应用。</p>
       {imported && <p role="status">{imported}</p>}
-    </div><button onClick={inspect} disabled={!!busy}><Download/>{busy === 'preview' ? '读取中…' : '预览导入'}</button></div>
-    <div className="setting row"><div className="grow">
-      <strong>卸载旧版应用</strong>
-      <p>请先导入并核对数据，再从托盘退出旧版。仅识别当前用户默认目录的旧版安装包。</p>
-      {apps?.length===0 && <p role="status">没有找到可卸载的旧版应用。</p>}
-    </div><button disabled={!!busy} onClick={()=>run('legacy',inspectLegacy)}>{busy==='legacy'?'检查中…':'检查旧版'}</button></div>
+      {apps?.length === 0 && <p role="status">没有找到可卸载的旧版应用。</p>}
+    </div>
+      <div className="row">
+        <button onClick={inspect} disabled={!!busy}><Download/>{busy === 'preview' ? '读取中…' : '预览导入'}</button>
+        <button disabled={!!busy} onClick={() => run('legacy', inspectLegacy)}>{busy === 'legacy' ? '检查中…' : '检查旧版'}</button>
+      </div>
+    </div>
     {apps?.map(app=><div key={app.id} className="setting row">
       <div className="grow"><strong>{app.name} · {app.version}</strong></div>
       <button disabled={!!busy} onClick={()=>{verified('');setTarget(app)}}>核验迁移…</button>
