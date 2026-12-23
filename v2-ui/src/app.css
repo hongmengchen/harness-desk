@@ -63,8 +63,8 @@ i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex
 nav i, .bell i { position: absolute; right: 4px; top: 5px; box-shadow: 0 0 0 1px var(--base) }
 main { display: flex; flex-direction: column; min-height: 0; min-width: 0 }
 .bar {
-  height: 42px; padding: 0 12px 0 18px; flex: none; border-bottom: 1px solid var(--line);
-  gap: 4px; color: var(--muted);
+  height: 38px; padding: 0 10px 0 14px; flex: none; border-bottom: 1px solid var(--line);
+  gap: 4px; color: var(--muted); background: var(--base);
 }
 .bar strong { color: var(--ink); margin-right: 8px }
 .bar .folder { max-width: 42%; min-width: 0; overflow: hidden; font-size: 12px }

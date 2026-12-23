@@ -200,16 +200,17 @@ export function App() {
       </div>
       {nav('plugins', '插件', <Blocks/>, () => center(), !!changes.length)}
       {nav('settings', '设置', <Settings2/>, () => visit('settings'))}
+      <button type="button" title={'消息中心（' + unread + ' 条未读）'} aria-label={'消息中心，' + unread + ' 条未读'} aria-pressed={inbox} onClick={() => show(true)}>
+        <Bell/><span className="truncate">消息</span>{!!unread && <i/>}
+      </button>
     </nav>
     <main>
-      <header className="bar row">
-        <strong className="truncate">{current?.name ?? (active === 'terminal' ? '终端' : 'Harness Desk')}</strong>
-        {(current || active === 'terminal') && <>
-          <button className="plain folder" title={project || '选择项目目录'} onClick={folder} disabled={!!busy}>
-            <FolderOpen/><span className="truncate">{project || (active === 'terminal' && state.home) || '选择项目'}</span>
-          </button>
-          {project && <button className="icon" aria-label="清除项目筛选" onClick={() => choose('')}><X/></button>}
-        </>}
+      {(current || active === 'terminal') && <header className="bar row">
+        <strong className="truncate">{current?.name ?? '终端'}</strong>
+        <button className="plain folder" title={project || '选择项目目录'} onClick={folder} disabled={!!busy}>
+          <FolderOpen/><span className="truncate">{project || (active === 'terminal' && state.home) || '选择项目'}</span>
+        </button>
+        {project && <button className="icon" aria-label="清除项目筛选" onClick={() => choose('')}><X/></button>}
         <div className="grow"/>
         {current && <>
           <button className="plain" onClick={() => launch(current)}><SquareTerminal/>在终端打开</button>
@@ -217,10 +218,7 @@ export function App() {
             ...previous, [current.id]: (previous[current.id] || 0) + 1
           }))}><RefreshCw/></button>
         </>}
-        <button className="icon bell" aria-label={'消息中心，' + unread + ' 条未读'} onClick={() => show(true)}>
-          <Bell/>{!!unread && <i/>}
-        </button>
-      </header>
+      </header>}
       <Notice error={error} dismiss={() => fail('')}/>
       <div className="workspace">
         {enabled.filter(p => p.gui && (visited.has(frameKey(p)) || p.id === current?.id)).map(p =>
