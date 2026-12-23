@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.6",
-    "sha256": "4ebbf92cbd926b4d519b65c9b4b2c0d836b3be98c53b1178f8040318bb35d99c",
+    "version": "2.0.7",
+    "sha256": "d0c2967e2154f3a1ecd360c9e523784944e28470b818dd1961ddc9a85a906d89",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "Vault CLI 集成、修复 iframe 表单提交、登录自动保存与内联反馈、占位符脱敏。"
+    "notes": "常驻显示「从 Vault 刷新 Token」手动按钮与「过期前自动刷新」开关。"
   },
   {
     "id": "npm-token",
