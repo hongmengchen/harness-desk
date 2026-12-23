@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.5",
-    "sha256": "04611046608cc02c74d5dc6d7b75347260eba03c4dbc844947577856b29d9170",
+    "version": "2.0.6",
+    "sha256": "4ebbf92cbd926b4d519b65c9b4b2c0d836b3be98c53b1178f8040318bb35d99c",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "修复 HD iframe 沙箱拦截 form submit 导致「保存配置」「登录 Vault」「手动替换并验证」点击无反应的问题。"
+    "notes": "Vault CLI 集成、修复 iframe 表单提交、登录自动保存与内联反馈、占位符脱敏。"
   },
   {
     "id": "npm-token",
