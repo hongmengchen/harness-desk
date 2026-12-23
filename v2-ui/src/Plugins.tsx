@@ -6,6 +6,7 @@ import { ArrowRight, Check, ChevronRight, Download, RefreshCw, Search, ShieldChe
 import { Mark } from './brand'
 import { invoke, type Check as Result, type Entry, type Plugin } from './host'
 import { Dialog, Notice, Switch, type Actions } from './shared'
+import { ReleaseNotes } from './ReleaseNotes'
 import './plugins.css'
 
 const AUTO_UPDATE_KEY = 'hd-auto-update-plugins'
@@ -291,7 +292,7 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
         {!extra.length && !current.length && <p>未声明权限</p>}
       </div>
       {entry && <><h3>v{entry.version} 更新说明</h3>
-        <div className="notes">{entry.notes?.trim() || '当前版本暂无说明。'}</div></>}
+        <ReleaseNotes notes={entry.notes}/></>}
       {running && <p role="status" className="warning">请先关闭此插件的所有终端，再变更或移除版本。</p>}
       <Notice error={error}/>
     </div>

@@ -1,6 +1,6 @@
 {
   "productName": "Harness Desk 2",
-  "version": "2.0.10",
+  "version": "2.0.11",
   "identifier": "com.hongmengchen.v2.harness-desk",
   "build": {
     "frontendDist": "../v2-ui/dist"

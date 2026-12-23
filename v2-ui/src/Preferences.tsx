@@ -3,6 +3,7 @@ import { Download, Monitor, Moon, RefreshCw, Sun } from 'lucide-react'
 import { invoke, type ImportSource, type LegacyApp, type Settings, type UpdateStatus } from './host'
 import { logo } from './brand'
 import { Dialog, Notice, Switch, type Actions } from './shared'
+import { ReleaseNotes } from './ReleaseNotes'
 import { version } from '../package.json'
 
 type Props = Actions & {
@@ -93,18 +94,19 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
       })}>{busy?'核验或卸载中…':'确认备份并卸载'}</button>}</footer>
     </Dialog>}
     <h3>应用更新</h3>
-    <div className="setting row">
+    <div className="setting row wrap">
       <img src={logo} width={36} alt=""/>
-      <div className="grow"><strong>Harness Desk</strong> <small>v{version}</small>
-        <p role="status">{busy === 'update' ? '正在检查并准备更新…' : update || '插件版本可在插件中心单独管理。'}
+      <div className="grow"><strong>Harness Desk</strong> <small>v{version}{updateStatus?.version && updateStatus.version !== version ? ` → v${updateStatus.version}` : ''}</small>
+        <p role="status">{busy === 'update' ? '正在检查并准备更新…' : update || updateStatus?.message || '插件版本可在插件中心单独管理。'}
           {updateStatus?.percent !== undefined && `（${updateStatus.percent}%）`}</p>
-        {updateStatus?.percent !== undefined && <progress className="update-progress" aria-label="应用更新进度" max={100} value={updateStatus.percent}/>} 
+        {updateStatus?.percent !== undefined && <progress className="update-progress" aria-label="应用更新进度" max={100} value={updateStatus.percent}/>}
       </div>
       <button disabled={!!busy || ['checking','downloading','installing'].includes(updateStatus?.state || '')} onClick={() => run('update', async () => {
         setUpdate(await invoke('hd_update') || '服务未返回更新信息。')
       })}><RefreshCw className={busy === 'update' || ['checking','downloading','installing'].includes(updateStatus?.state || '') ? 'spin' : ''}/>
         {updateStatus?.state === 'error' ? '重试更新' : updateStatus?.state === 'ready' ? '已准备重启' : '检查更新'}</button>
     </div>
+    {updateStatus?.body && <ReleaseNotes notes={updateStatus.body}/>}
     <p className="credits">砚青 · Yanqing © hongmengchen　CC BY 4.0</p>
     {preview && <Dialog title="从旧版导入" busy={!!busy} close={() => show(undefined)}>
       <div className="sheet-body">

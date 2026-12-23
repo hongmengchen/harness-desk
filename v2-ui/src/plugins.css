@@ -21,6 +21,15 @@
 .tag-warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent) }
 code.accent { background: var(--tint) }
 .notes { max-height: 30vh; overflow-y: auto; white-space: pre-wrap; font-size: 13px; padding: 12px; background: var(--panel); border-radius: 6px }
+.release-notes { max-height: 32vh; overflow-y: auto; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: 13px; line-height: 1.6; color: var(--ink) }
+.release-group + .release-group { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line) }
+.release-group h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: .01em }
+.release-copy p { margin: 0 0 6px; color: var(--muted) }
+.release-copy p:last-child { margin-bottom: 0 }
+.release-copy ul { margin: 0; padding-left: 18px; color: var(--muted) }
+.release-copy li { margin: 3px 0 }
+.release-copy code { padding: 1px 5px; font-size: 12px; border-radius: 4px; background: var(--raised); color: var(--ink) }
+.release-empty { margin: 0; color: var(--muted); font-size: 12px }
 @media (prefers-reduced-motion: reduce) {
   .plugin-progress-fill { transition: none }
 }
