@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.5",
-    "sha256": "fb9f17689ca541a36750beaa2d1277603d838e29a9079f94dcc1062870c683ce",
+    "version": "2.0.6",
+    "sha256": "d9c44b8788dcd2c7416ceeeb148fc00dd572a7689f556876043ae4833a9a1cd9",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "关闭 Tauri 原生 dragDropEnabled 劫持并加固 WebView2 拖拽兼容，修复左侧会话拖入右侧关联笔记失效。"
+    "notes": "支持 Antigravity 桌面端（含后台任务）与 Claude 桌面端实时状态检测；更新器启用静默安装与系统 TLS/代理。"
   },
   {
     "id": "git-branch-manager",
