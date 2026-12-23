@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.4",
-    "sha256": "9b7d280c675b0b79433cdf7f1d0a86958c700616b75fe525444bebd880599e7a",
+    "version": "2.0.5",
+    "sha256": "fb9f17689ca541a36750beaa2d1277603d838e29a9079f94dcc1062870c683ce",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "修复「默认显示会话内容」开关无效与 Codex session_meta ID 被覆盖导致的会话丢失及未命名问题。"
+    "notes": "关闭 Tauri 原生 dragDropEnabled 劫持并加固 WebView2 拖拽兼容，修复左侧会话拖入右侧关联笔记失效。"
   },
   {
     "id": "git-branch-manager",
