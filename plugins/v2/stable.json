@@ -35,8 +35,8 @@
   {
     "id": "skill-stats",
     "name": "Skill Stats",
-    "version": "2.0.1",
-    "sha256": "06cfa63c5ede03178e1fc4545b33586528a6817925664f31452910da517a0cb9",
+    "version": "2.0.2",
+    "sha256": "61c4011c38e53d46445c5ce04bebd98d839054d1c59d10ce1454a607af70a0a7",
     "permissions": [
       "history",
       "filesystem",
@@ -45,7 +45,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "复用读取缓冲区和压缩日志解码器，减少扫描内存分配，精简统计服务。"
+    "notes": "新增 LeaderboardCoup P0/P1/P2 安全体检引擎（来源准入、锁漂移、红旗文件与 IOC、四级风险分级、audit --json）与 ~/.cursor/skills 扫描。"
   },
   {
     "id": "harness-sessions",
