@@ -8,6 +8,7 @@ import { Usage } from './usage'
 import { resumeRequest } from './resume'
 import { PluginFrame } from './PluginFrame'
 import { Plugins, indexPlugins } from './Plugins'
+import { useAutoUpdater } from './autoUpdate'
 import { Preferences } from './Preferences'
 import { Dialog, Notice, type Run } from './shared'
 import { errorText, invoke, subscribe, type Alert, type Entry, type Focus, type Plugin, type State, type UpdateStatus } from './host'
@@ -112,6 +113,7 @@ export function App() {
     } catch (reason) { fail(errorText(reason)); return false }
     finally { working.current = false; wait('') }
   }
+  useAutoUpdater({ index, usage, run, checking: directory.checking, busy, ready: !!state })
 
   useEffect(() => {
     let serial = 0

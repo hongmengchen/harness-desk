@@ -44,3 +44,5 @@ code.accent { background: var(--tint) }
   .plugin-item button { padding-inline: 6px }
   .plugin-item .switch { padding: 3px }
 }
+
+.auto-update-status { margin: 2px 0 0; font-size: 12px; max-width: 60ch; overflow-wrap: anywhere; }

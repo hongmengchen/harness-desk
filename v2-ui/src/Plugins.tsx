@@ -1,22 +1,14 @@
 import gt from 'semver/functions/gt'
 import valid from 'semver/functions/valid'
 import type { Usage } from './usage'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { ArrowRight, Check, ChevronRight, Download, RefreshCw, Search, ShieldCheck } from 'lucide-react'
 import { Mark } from './brand'
 import { invoke, type Check as Result, type Entry, type Plugin } from './host'
 import { Dialog, Notice, Switch, type Actions } from './shared'
+import { describeResult, useAutoUpdateResult, useAutoUpdateSetting } from './autoUpdate'
 import { ReleaseNotes } from './ReleaseNotes'
 import './plugins.css'
-
-const AUTO_UPDATE_KEY = 'hd-auto-update-plugins'
-
-function readAutoUpdate(): boolean {
-  try {
-    const raw = localStorage.getItem(AUTO_UPDATE_KEY)
-    return raw === null ? true : raw === 'true'
-  } catch { return true }
-}
 
 type Props = Actions & {
   usage: Usage
@@ -72,11 +64,11 @@ export function Plugins(props: Props) {
   const [filter, choose] = useState<Filter>(initial === 'updates' ? '可更新' : '已安装')
   const [query, search] = useState('')
   const [selected, select] = useState(initial === 'updates' ? '' : initial)
-  const [autoUpdate, setAutoUpdate] = useState<boolean>(readAutoUpdate)
+  const [autoUpdate, setAutoUpdate] = useAutoUpdateSetting()
+  const autoResult = useAutoUpdateResult()
   const [updatingId, setUpdatingId] = useState('')
   const [doneIds, setDoneIds] = useState<Set<string>>(() => new Set())
   const [batch, setBatch] = useState<BatchState | null>(null)
-  const attemptedAuto = useRef<Set<string>>(new Set())
   const { entries, installed, upgrades, updates } = props.index
   const list = filter === '已安装' ? plugins : filter === '发现' ? catalog : updates
   const results = list.filter(t => [t.id, t.name, installed.get(t.id)?.contributes?.label].join(' ')
@@ -87,12 +79,6 @@ export function Plugins(props: Props) {
     const entry = entries.get(p.id)
     return !!entry && !inUse.has(p.id) && !hasExtraPermissions(entry, p)
   })
-
-  function toggleAutoUpdate(next: boolean) {
-    setAutoUpdate(next)
-    try { localStorage.setItem(AUTO_UPDATE_KEY, String(next)) } catch {}
-    if (next) attemptedAuto.current.clear()
-  }
 
   async function installOne(id: string, version: string) {
     setUpdatingId(id)
@@ -111,7 +97,7 @@ export function Plugins(props: Props) {
     return ok
   }
 
-  async function updateBatch(targets: Plugin[], isAuto = false) {
+  async function updateBatch(targets: Plugin[]) {
     if (!targets.length || batch?.active || busy) return
     const failed: { id: string; name: string; version: string }[] = []
     let done = 0
@@ -119,7 +105,6 @@ export function Plugins(props: Props) {
     for (const p of targets) {
       const entry = entries.get(p.id)
       if (!entry) continue
-      if (isAuto) attemptedAuto.current.add(`${p.id}@${entry.version}`)
       setBatch({ active: true, done, total: targets.length, currentName: p.name, failed, message: '' })
       const ok = await installOne(p.id, entry.version)
       if (!ok) failed.push({ id: p.id, name: p.name, version: entry.version })
@@ -133,21 +118,9 @@ export function Plugins(props: Props) {
       failed,
       message: failed.length
         ? `已更新 ${done - failed.length} 个，${failed.length} 个失败`
-        : `${isAuto ? '已自动更新' : '已全部更新'} ${done} 个插件`
+        : `已全部更新 ${done} 个插件`
     })
   }
-
-  // Automatically download & install safe updates (unlocked, idle, no extra permissions).
-  useEffect(() => {
-    if (!autoUpdate || checking || batch?.active || busy) return
-    const pending = eligibleUpdates.filter(p => {
-      const entry = entries.get(p.id)
-      return entry && !attemptedAuto.current.has(`${p.id}@${entry.version}`)
-    })
-    if (pending.length > 0) {
-      void updateBatch(pending, true)
-    }
-  }, [autoUpdate, checking, eligibleUpdates.map(p => `${p.id}@${entries.get(p.id)?.version}`).join('|')])
 
   const percent = batch && batch.total > 0 ? Math.round((batch.done / batch.total) * 100) : 0
 
@@ -156,15 +129,16 @@ export function Plugins(props: Props) {
       <div className="grow"><h1>插件中心</h1>
         <p role="status" className="tabular">{checking ? '正在检查官方目录…' : checked ? '上次检查 ' + checked : '本地插件'}
           {'　'}{plugins.filter(t => t.enabled).length} 个已启用</p>
+        {autoUpdate && autoResult && <p className="tabular muted auto-update-status">{describeResult(autoResult)}</p>}
       </div>
       <div className="row plugin-header-actions">
         <label className="row auto-update-toggle" title="发现新版时自动下载并静默安装（跳过已锁定、运行中或新增权限的插件）">
           <span>自动更新</span>
           <Switch label="自动下载并安装最新插件" checked={autoUpdate} disabled={!!busy && !batch?.active}
-            change={toggleAutoUpdate}/>
+            change={setAutoUpdate}/>
         </label>
         {eligibleUpdates.length > 0 && <button className="primary plugin-action-btn" disabled={!!busy || !!batch?.active}
-          onClick={() => void updateBatch(eligibleUpdates, false)}>
+          onClick={() => void updateBatch(eligibleUpdates)}>
           <Download size={14}/>全部更新 ({eligibleUpdates.length})
         </button>}
         <button onClick={refresh} disabled={checking || !!busy}>
@@ -181,7 +155,7 @@ export function Plugins(props: Props) {
         {!batch.active && batch.failed.length > 0 && <button className="plain accent"
           onClick={() => {
             const retryTargets = batch.failed.map(f => installed.get(f.id)).filter((p): p is Plugin => !!p)
-            void updateBatch(retryTargets, false)
+            void updateBatch(retryTargets)
           }}>重试失败项</button>}
         {!batch.active && !batch.failed.length && <button className="plain muted" onClick={() => setBatch(null)}>知道了</button>}
       </div>
