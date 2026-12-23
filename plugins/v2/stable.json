@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.3",
-    "sha256": "ead6968a77e8006554e2e35f3af01712ac78785d7f292621958929b8175393d1",
+    "version": "2.0.4",
+    "sha256": "f7a01ebc911007b4ffb0ac20aadb26922f7baa64bc20399378d9b743a85a8107",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "Vault 状态检查、登录与密钥获取优先调用官方 vault CLI，新增「Vault 登录与续期」面板。"
+    "notes": "点击登录自动保存 Vault 表单配置，并在登录行下方内联显示连接与登录结果反馈。"
   },
   {
     "id": "npm-token",
