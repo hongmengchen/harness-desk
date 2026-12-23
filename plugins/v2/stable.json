@@ -67,8 +67,8 @@
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.0.1",
-    "sha256": "99ae50501079023cbc35bf44e4aff7fa16642ecd12cdeb1d43e00223fc53c06b",
+    "version": "2.0.2",
+    "sha256": "4f7b24c4907d36564958d3874fbe67d6797df851c026cda552d5c0c42b1b5f95",
     "permissions": [
       "git",
       "filesystem",
@@ -80,6 +80,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "按路径补齐旧版关注仓库，关闭新增项的同步和清理，批量读取 reflog。"
+    "notes": "修复「开始定时同步」点击无反应，恢复同步运行状态、活动历史与定时检查。"
   }
 ]
