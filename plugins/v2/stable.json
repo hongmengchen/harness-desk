@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.13",
-    "sha256": "74b68fa1ec84c7c60335cf576ab91ca068a46bf577514b0b18f12b4792e29852",
+    "version": "2.0.14",
+    "sha256": "9fa0eb91420b931bef50c219d5223fd2470158ead6d8bff89599e5ed0d422bac",
     "permissions": [
       "history",
       "dialogs",
@@ -62,13 +62,13 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "待办区域新增「收起已完成」开关（父子均完成才折叠）。"
+    "notes": "恢复 open-project（文件管理器 / 终端 / VS Code）。"
   },
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.0.3",
-    "sha256": "4d5eefffdbd1f7e63989a8104d4b91a59dc5449683c05f29c03b8b6859baea05",
+    "version": "2.0.4",
+    "sha256": "d2f686ae142285ef1ebc591a9d41bd04f40b439562ad53bc7ca7a8d574df3fea",
     "permissions": [
       "git",
       "filesystem",
@@ -80,6 +80,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "补齐快进同步与详细同步日志，并恢复自定义/自动识别仓库 Logo。"
+    "notes": "补齐 V1 变更预览/操作/回收站、原生选择器、PR/MR 列表与分支清理执行链。"
   }
 ]
