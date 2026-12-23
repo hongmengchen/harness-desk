@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.8",
-    "sha256": "063e76f1a2bbafc650b702abb0b7d35e233cf5ce021ad398dd14a602fa512941",
+    "version": "2.0.9",
+    "sha256": "0a131379cc518983461d1750002e1bd68cc4d722afbf961fb3270c560b8daead",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": true,
-    "notes": "修复 hidden-sessions 注册缺失导致的隐藏失败，新增 debug.log 诊断日志，支持笔记图片等比例拖拽缩放与右键查看大图/复制弹窗。"
+    "notes": "左侧栏会话显示当前使用的模型名称（支持 Codex / Claude / Antigravity）。"
   },
   {
     "id": "git-branch-manager",
