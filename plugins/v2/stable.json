@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.2",
-    "sha256": "9e1e415b296a6725eab5e9bed6e8971667943b79ef4697028fb8d991192ed3c4",
+    "version": "2.0.3",
+    "sha256": "ead6968a77e8006554e2e35f3af01712ac78785d7f292621958929b8175393d1",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "新增原生 hd-service 后台服务与 GUI 面板，支持可视化查看、替换、验证 kubeconfig 与 Vault 检查。"
+    "notes": "Vault 状态检查、登录与密钥获取优先调用官方 vault CLI，新增「Vault 登录与续期」面板。"
   },
   {
     "id": "npm-token",
