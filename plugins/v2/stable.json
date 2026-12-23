@@ -24,13 +24,13 @@
   {
     "id": "npm-token",
     "name": "npm Token",
-    "version": "2.0.4",
-    "sha256": "c32797ac0c35e465782a520c0e8fd28162bcc15e8c2bb2b4608b2c627218c61c",
+    "version": "2.0.5",
+    "sha256": "a301b129383dc13c1234f9f837249e5219542a1d296ab9598dd4a06d5416669c",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "新增本机 glab 登录管理卡片（通过官方 glab CLI 查看、登录及删除退出主机）。"
+    "notes": "删除 glab 主机时同步清理 config.yml 残留的空配置块，刷新后彻底消失。"
   },
   {
     "id": "skill-stats",
