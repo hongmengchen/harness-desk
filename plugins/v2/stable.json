@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.8",
-    "sha256": "0eb479fda13d373a7ea1f96932b5c08bcb01d7c3fd6c574c3976985194729750",
+    "version": "2.0.9",
+    "sha256": "2a9d81f45d1bb689adef42138380005f13ad94667554b754f94c6a05305395a5",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "Vault 配置表单对齐 TUI：主表单保留必要字段与请求参数，高级选项默认折叠。"
+    "notes": "kubeconfig 备份移至 backups/ 子目录并自动只保留最近 5 份。"
   },
   {
     "id": "npm-token",
