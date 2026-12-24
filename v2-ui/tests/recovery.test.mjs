@@ -301,6 +301,7 @@ test('同一预览渠道按语义版本更新，旧版和已锁定项不触发�
       }))) : invoke(key, args)
   })
   await button(p, '插件').click()
+  await p.getByRole('switch', { name: '自动下载并安装最新插件' }).click()
   await p.getByRole('switch', { name: '启用 Example TUI' }).click()
   await button(p, '检查更新').click()
   await p.getByText('v2.0.0-beta.10', { exact: true }).waitFor()

@@ -1,6 +1,6 @@
 [package]
 name = "harness-desk-v2"
-version = "2.0.12"
+version = "2.0.13"
 edition = "2021"
 license = "MIT"
 publish = false
@@ -9,7 +9,7 @@ publish = false
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-harness-desktop = { git = "https://github.com/hongmengchen/harness-core.git", rev = "4bf1ce6959e45e9fa81eb9088194197ff5b5ba29" }
+harness-desktop = { git = "https://github.com/hongmengchen/harness-core.git", rev = "d8c32c5bf8259e57556dcdca5e178455bf01ad8d" }
 tauri = { version = "2", features = ["protocol-asset"] }
 hd-pty = { path = "pty" }
 serde_json = "1"

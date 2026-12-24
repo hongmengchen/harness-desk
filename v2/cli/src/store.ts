@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util'
 
 const builtin = ['git-branch-manager', 'harness-sessions', 'skill-stats']
 const tokens = ['argo-token', 'kube-token', 'npm-token']
-const official = [...builtin, ...tokens]
+const official = [...builtin, ...tokens, 'dev-quotes']
 type ObjectMap = Record<string, unknown>
 type Entry = { runtime: 'node' | 'native'; file: string; args: string[] }
 type Slot = { disabled?: boolean; removed?: boolean; locked?: boolean; active?: string | null; previous?: string | null }
@@ -177,7 +177,7 @@ function validate(root: string, id: string, slot: Slot, bundled?: ObjectMap): Pl
   }
   if (!hasEntry) throw Error('插件没有入口。')
   return {
-    id, name: m.name, version: m.version, protocol: 2, builtin: !native,
+    id, name: m.name, version: m.version, protocol: 2, builtin: builtin.includes(id),
     enabled: !slot.disabled, locked: !!slot.locked, active: slot.active ?? null,
     source: slot.active ? 'cache' : 'payload', permissions, entries
   }
