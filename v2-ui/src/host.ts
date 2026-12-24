@@ -57,6 +57,7 @@ type Commands = {
   hd_settings: [{ settings: Settings }, unknown]
   hd_select_folder: [undefined, string | null]
   hd_check: [Id, Check]
+  hd_plugin_diagnostics: [Id & { action: 'open-logs' | 'copy' }, string]
   hd_update_check: [undefined, { available: boolean; version?: string; body?: string }]
   hd_update: [undefined, string]
   hd_catalog: [undefined, Entry[]]

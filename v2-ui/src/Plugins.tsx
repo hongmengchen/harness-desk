@@ -2,7 +2,7 @@ import gt from 'semver/functions/gt'
 import valid from 'semver/functions/valid'
 import type { Usage } from './usage'
 import { useState, useSyncExternalStore } from 'react'
-import { ArrowRight, Check, ChevronRight, Download, RefreshCw, Search, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Copy, Download, FolderOpen, RefreshCw, Search, ShieldCheck } from 'lucide-react'
 import { Mark } from './brand'
 import { invoke, type Check as Result, type Entry, type Plugin } from './host'
 import { Dialog, Notice, Switch, type Actions } from './shared'
@@ -224,6 +224,7 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
 }) {
   const [op, confirm] = useState<Operation>()
   const [check, result] = useState<Result>()
+  const [diagnosticsStatus, setDiagnosticsStatus] = useState('')
   const { id, name } = (p ?? entry)!
   const canInstall = !!entry && (!p || (newer(entry, p) && !p.locked))
   const current = p?.permissions ?? []
@@ -237,6 +238,10 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
       return invoke('hd_install', { id, version: entry.version })
     }, id)
     if (ok) close()
+  }
+  async function diagnostics(action: 'open-logs' | 'copy') {
+    setDiagnosticsStatus('')
+    await run('diagnostics', async () => setDiagnosticsStatus(await invoke('hd_plugin_diagnostics', { id, action })))
   }
   return <Dialog title={name} close={close} busy={!!busy}>
     <div className="sheet-body">
@@ -257,6 +262,13 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
           <button disabled={!!busy || !p.enabled} onClick={() => run('check', async () => result(await invoke('hd_check', { id })))}>
             <Check/>{busy === 'check' ? '检查中…' : '检查状态'}
           </button>
+        </div>
+        <div className="setting">
+          <div className="row wrap">
+            <button type="button" disabled={!!busy} onClick={() => diagnostics('open-logs')}><FolderOpen/>打开插件日志目录</button>
+            <button type="button" disabled={!!busy} onClick={() => diagnostics('copy')}><Copy/>复制诊断信息</button>
+          </div>
+          {diagnosticsStatus && <p role="status">{diagnosticsStatus}</p>}
         </div>
       </>}
       <h3 className="row"><ShieldCheck size={16}/>声明的权限</h3>

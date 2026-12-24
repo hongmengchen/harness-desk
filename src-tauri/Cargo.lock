@@ -1566,7 +1566,7 @@ dependencies = [
 
 [[package]]
 name = "harness-desk-v2"
-version = "2.0.13"
+version = "2.0.14"
 dependencies = [
  "harness-desktop",
  "hd-pty",
@@ -1579,7 +1579,7 @@ dependencies = [
 [[package]]
 name = "harness-desktop"
 version = "2.0.1"
-source = "git+https://github.com/hongmengchen/harness-core.git?rev=d8c32c5bf8259e57556dcdca5e178455bf01ad8d#d8c32c5bf8259e57556dcdca5e178455bf01ad8d"
+source = "git+https://github.com/hongmengchen/harness-core.git?rev=60ed0e15703807f2fbb3d573280712a22f8ee3de#60ed0e15703807f2fbb3d573280712a22f8ee3de"
 dependencies = [
  "base64 0.22.1",
  "dirs 6.0.0",
