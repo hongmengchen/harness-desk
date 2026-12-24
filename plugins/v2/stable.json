@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.9",
-    "sha256": "2a9d81f45d1bb689adef42138380005f13ad94667554b754f94c6a05305395a5",
+    "version": "2.0.11",
+    "sha256": "d918bfaa5717831258853d0cbe62858ce01344e01fdebb275db5c639a5002c7d",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "kubeconfig 备份移至 backups/ 子目录并自动只保留最近 5 份。"
+    "notes": "Windows 计划任务支持在 HD 关闭时检查和刷新临期凭据。"
   },
   {
     "id": "npm-token",
