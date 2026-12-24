@@ -81,5 +81,16 @@
     "platform": "win32-x64",
     "builtin": false,
     "notes": "同步记录去重、安全快进未检出的目标分支、同步失败指数退避。"
+  },
+  {
+    "id": "dev-quotes",
+    "name": "开发金句 Dev Quotes",
+    "version": "1.0.0",
+    "sha256": "0542621c3aaba040df1e969e6da8de1e8edbfaebf2d3ab5fadd2f94abfc8c146",
+    "permissions": [],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": false,
+    "notes": "卡片浏览、按主题或正文搜索、收藏，以及逐句回看开发金句。需要 Harness Desk 2.0.13 或更高版本。"
   }
 ]
