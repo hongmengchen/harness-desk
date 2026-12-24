@@ -2,13 +2,13 @@
   {
     "id": "argo-token",
     "name": "Argo Token",
-    "version": "2.0.3",
-    "sha256": "342b8a9ae1466034c76a89f1d862525c4164078b51f5e3f2414f22098906cbae",
+    "version": "2.0.4",
+    "sha256": "36ab899053521fbc03f8fa211d30cad9c37c37deed0183156a954c3a441e060b",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "修复 HD iframe 沙箱拦截 form submit 导致「保存并验证」点击无反应的问题。"
+    "notes": "与 Kube Token、npm Token 共用凭据界面控件。"
   },
   {
     "id": "kube-token",
