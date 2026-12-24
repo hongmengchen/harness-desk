@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.14",
-    "sha256": "9fa0eb91420b931bef50c219d5223fd2470158ead6d8bff89599e5ed0d422bac",
+    "version": "2.0.15",
+    "sha256": "f37a455242e42009d7421de22cd8aaf01b6423a670ad0e2a2f66ed20c2dcf4c3",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "恢复 open-project（文件管理器 / 终端 / VS Code）。"
+    "notes": "笔记历史支持预览和恢复，恢复前保留当前内容。"
   },
   {
     "id": "git-branch-manager",
