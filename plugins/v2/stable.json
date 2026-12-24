@@ -67,8 +67,8 @@
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.0.4",
-    "sha256": "d2f686ae142285ef1ebc591a9d41bd04f40b439562ad53bc7ca7a8d574df3fea",
+    "version": "2.0.5",
+    "sha256": "1d903810c6a93b3a5f10565e34490f85cd69c423a06503a957885c71e3c70aef",
     "permissions": [
       "git",
       "filesystem",
@@ -80,6 +80,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "补齐 V1 变更预览/操作/回收站、原生选择器、PR/MR 列表与分支清理执行链。"
+    "notes": "修复「打开方式」菜单与清理失败记录的「复制」按钮无响应（补齐 open-project / cleanup-copy）。"
   }
 ]
