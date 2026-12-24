@@ -67,8 +67,8 @@
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.0.6",
-    "sha256": "c9d35cadc07825182f2498ab43d98b6c895ddfbd2aebee3056acb4e301dc1247",
+    "version": "2.0.7",
+    "sha256": "bc8977d5bbb17cea0337b56dd4ebc1bff9bb4775440f8351377614097e85d0d9",
     "permissions": [
       "git",
       "filesystem",
@@ -80,7 +80,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "同步记录去重、安全快进未检出的目标分支、同步失败指数退避。"
+    "notes": "自动识别当前 Git 分支，默认同步同名上游，也可选择其他远程分支。"
   },
   {
     "id": "dev-quotes",
