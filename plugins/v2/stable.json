@@ -35,8 +35,8 @@
   {
     "id": "skill-stats",
     "name": "Skill Stats",
-    "version": "2.0.2",
-    "sha256": "61c4011c38e53d46445c5ce04bebd98d839054d1c59d10ce1454a607af70a0a7",
+    "version": "2.0.3",
+    "sha256": "c45dbc92cd905b3bec5c640c67e4d55665243d89ce755ffd9112574f190e24b6",
     "permissions": [
       "history",
       "filesystem",
@@ -45,7 +45,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "新增 LeaderboardCoup P0/P1/P2 安全体检引擎（来源准入、锁漂移、红旗文件与 IOC、四级风险分级、audit --json）与 ~/.cursor/skills 扫描。"
+    "notes": "安全审计支持从本机配置目录重载 IOC 规则，更新规则无需更换程序。"
   },
   {
     "id": "harness-sessions",
