@@ -24,13 +24,13 @@
   {
     "id": "npm-token",
     "name": "npm Token",
-    "version": "2.0.5",
-    "sha256": "a301b129383dc13c1234f9f837249e5219542a1d296ab9598dd4a06d5416669c",
+    "version": "2.0.6",
+    "sha256": "cb4b1e9bfa60862f7201e9dc799a73493b7fdd5bf048e342dbba207693f1e216",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "删除 glab 主机时同步清理 config.yml 残留的空配置块，刷新后彻底消失。"
+    "notes": "在 HD 面板中可开启 GitLab PAT 自动轮换，按默认 npm 配置和临期条件处理。"
   },
   {
     "id": "skill-stats",
