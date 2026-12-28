@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util'
 
 const builtin = ['git-branch-manager', 'harness-sessions', 'skill-stats']
 const tokens = ['argo-token', 'kube-token', 'npm-token']
-const official = [...builtin, ...tokens, 'dev-quotes']
+const official = [...builtin, ...tokens, 'dev-quotes', 'harness-local']
 type ObjectMap = Record<string, unknown>
 type Entry = { runtime: 'node' | 'native'; file: string; args: string[] }
 type Slot = { disabled?: boolean; removed?: boolean; locked?: boolean; active?: string | null; previous?: string | null }
