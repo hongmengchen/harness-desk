@@ -96,8 +96,8 @@
   {
     "id": "harness-local",
     "name": "Harness Local",
-    "version": "0.1.0",
-    "sha256": "de65eb6a4aa9551471fecee8b01a4523b13930c6277e7edd91ce4836685903f7",
+    "version": "0.1.1",
+    "sha256": "5e8acfe98f94a76dbed6ac203ed686878e47fb0f99f33faed9ac329e888dae3f",
     "permissions": [
       "filesystem",
       "external",
@@ -106,6 +106,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "统一管理本机多工作区开发环境（前/后端、数据库、Worker），支持端口防冲突租约、单服务开关、脱敏日志与本地 MCP Server。"
+    "notes": "修复 Windows 日志为空、UTF-8 BOM 解析与 \\\\?\\ 路径问题，新增 MCP env_unregister 工具。"
   }
 ]
