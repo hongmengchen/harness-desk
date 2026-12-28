@@ -96,8 +96,8 @@
   {
     "id": "harness-local",
     "name": "Harness Local",
-    "version": "0.1.5",
-    "sha256": "3d11ce7961a165d3bc4c4d904419927418a12fcff84848eda3bf14a5776092f0",
+    "version": "0.1.6",
+    "sha256": "1771f41cf718988de43397cc2e65a498644316266abd464bc6f484cb5468af95",
     "permissions": [
       "filesystem",
       "external",
@@ -106,6 +106,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "Sync the active plugin binary into a version-independent stable path (`<dataDir>/bin/harness-local.exe`) on `hd-service` startup and `mcpInfo` (using rename-aside replacement on Windows when locked by a running MCP process)."
+    "notes": "Avoid duplicating a port/PID across sibling services when one service (e.g., `app-canary`) has adopted or owns the port of another service (`app`): report `occupiedBy` and show `换端口启动` instead of duplicate `本区运行` rows."
   }
 ]
