@@ -67,8 +67,8 @@
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.0.8",
-    "sha256": "292e71701966ba7ec9e92b33e0201b165dc052a81458b86741c0c5e2e3cdb49f",
+    "version": "2.0.9",
+    "sha256": "e48a009ebdd22d690a4784e01accc7fd6c1e26595b76d1818ecd36854a4cafe7",
     "permissions": [
       "git",
       "filesystem",
@@ -80,7 +80,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "按 V1 源码重实现分支索引与差异对比，支持查看本地分支、worktree 和多远端分支。"
+    "notes": "统一主工作区命名与主分支默认选择，左侧栏升级为语义化同步状态指示。"
   },
   {
     "id": "dev-quotes",
