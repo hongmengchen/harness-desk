@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.11",
-    "sha256": "d918bfaa5717831258853d0cbe62858ce01344e01fdebb275db5c639a5002c7d",
+    "version": "2.0.12",
+    "sha256": "10771dc7f85827a95ec1613c840b25457eee570cfdd1c0e07defc8f8d033fd7b",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "Windows 计划任务支持在 HD 关闭时检查和刷新临期凭据。"
+    "notes": "修复 Windows 定时刷新任务 XML 编码错误（改用 UTF-16LE BOM），并透传 schtasks 失败信息。"
   },
   {
     "id": "npm-token",
