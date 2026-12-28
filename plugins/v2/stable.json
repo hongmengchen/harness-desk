@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.15",
-    "sha256": "f37a455242e42009d7421de22cd8aaf01b6423a670ad0e2a2f66ed20c2dcf4c3",
+    "version": "2.0.16",
+    "sha256": "d7076584faeadb6fd865bece62244055af941b1c7bd2ff2e8ea1c5ecf91c7b0b",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "笔记历史支持预览和恢复，恢复前保留当前内容。"
+    "notes": "笔记选区新增悬浮操作面板支持一键转为待办，左侧会话列表实时同步待办计数。"
   },
   {
     "id": "git-branch-manager",
