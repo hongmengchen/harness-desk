@@ -92,5 +92,20 @@
     "platform": "win32-x64",
     "builtin": false,
     "notes": "卡片浏览、按主题或正文搜索、收藏，以及逐句回看开发金句。需要 Harness Desk 2.0.13 或更高版本。"
+  },
+  {
+    "id": "harness-local",
+    "name": "Harness Local",
+    "version": "0.1.0",
+    "sha256": "de65eb6a4aa9551471fecee8b01a4523b13930c6277e7edd91ce4836685903f7",
+    "permissions": [
+      "filesystem",
+      "external",
+      "copy"
+    ],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": false,
+    "notes": "统一管理本机多工作区开发环境（前/后端、数据库、Worker），支持端口防冲突租约、单服务开关、脱敏日志与本地 MCP Server。"
   }
 ]
