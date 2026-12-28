@@ -96,8 +96,8 @@
   {
     "id": "harness-local",
     "name": "Harness Local",
-    "version": "0.1.4",
-    "sha256": "be49dbd8ce846f1ef4341dc2a78f1ef27dce16311edc03c10db22afb96aa689a",
+    "version": "0.1.5",
+    "sha256": "3d11ce7961a165d3bc4c4d904419927418a12fcff84848eda3bf14a5776092f0",
     "permissions": [
       "filesystem",
       "external",
@@ -106,6 +106,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "Distinguish same-workspace processes (`workspace` / `本区运行`) from true foreign port conflicts (`external` / `外部占用`), with `ownerIsWorkspace`, `workspaceCount`, and `summary.workspaceServices`."
+    "notes": "Sync the active plugin binary into a version-independent stable path (`<dataDir>/bin/harness-local.exe`) on `hd-service` startup and `mcpInfo` (using rename-aside replacement on Windows when locked by a running MCP process)."
   }
 ]
