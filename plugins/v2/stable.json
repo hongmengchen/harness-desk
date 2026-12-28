@@ -13,13 +13,13 @@
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.12",
-    "sha256": "10771dc7f85827a95ec1613c840b25457eee570cfdd1c0e07defc8f8d033fd7b",
+    "version": "2.0.13",
+    "sha256": "891855ce95220a77e35a4e00e9112a75e5cc3a10a862c17f17f5ad4044910bca",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "修复 Windows 定时刷新任务 XML 编码错误（改用 UTF-16LE BOM），并透传 schtasks 失败信息。"
+    "notes": "修复 2.0.12 缺失 ui/credential-ui.js 导致的打开页面空白问题，保留 Windows 定时刷新修复。"
   },
   {
     "id": "npm-token",
