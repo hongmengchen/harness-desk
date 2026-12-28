@@ -96,8 +96,8 @@
   {
     "id": "harness-local",
     "name": "Harness Local",
-    "version": "0.1.1",
-    "sha256": "5e8acfe98f94a76dbed6ac203ed686878e47fb0f99f33faed9ac329e888dae3f",
+    "version": "0.1.2",
+    "sha256": "9718963a4a17cecb1b259525ab19f0cd8f5c9803029dc821527a153a2ebb9882",
     "permissions": [
       "filesystem",
       "external",
@@ -106,6 +106,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "修复 Windows 日志为空、UTF-8 BOM 解析与 \\\\?\\ 路径问题，新增 MCP env_unregister 工具。"
+    "notes": "Fix IPv6 loopback (`::1`) port detection and occupancy checks so Windows Vite/Node dev servers bound to `localhost` (`::1`) are detected properly instead of showing as stopped."
   }
 ]
