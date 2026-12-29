@@ -2,41 +2,41 @@
   {
     "id": "argo-token",
     "name": "Argo Token",
-    "version": "2.0.4",
-    "sha256": "36ab899053521fbc03f8fa211d30cad9c37c37deed0183156a954c3a441e060b",
+    "version": "2.1.0",
+    "sha256": "2ba0afb8b6b56c4d3296cbc805ff1d81934a580b9fa72e61ba6fd648b08e7b81",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "与 Kube Token、npm Token 共用凭据界面控件。"
+    "notes": "凭据面板使用统一表单和类型化接口，保留凭据配置、检查和清理操作。"
   },
   {
     "id": "kube-token",
     "name": "Kube Token",
-    "version": "2.0.13",
-    "sha256": "891855ce95220a77e35a4e00e9112a75e5cc3a10a862c17f17f5ad4044910bca",
+    "version": "2.1.0",
+    "sha256": "329d5324d598e5fedbec8de7c135a76114fc54c90e8d035d2fa80b4764bf80c7",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "修复 2.0.12 缺失 ui/credential-ui.js 导致的打开页面空白问题，保留 Windows 定时刷新修复。"
+    "notes": "Windows 定时刷新改为无窗口启动，通常在到期前 10 分钟运行。旧任务请点击「升级为无窗口任务」。"
   },
   {
     "id": "npm-token",
     "name": "npm Token",
-    "version": "2.0.6",
-    "sha256": "cb4b1e9bfa60862f7201e9dc799a73493b7fdd5bf048e342dbba207693f1e216",
+    "version": "2.1.0",
+    "sha256": "381a165b24b3a11f6751ff76ae6a63849aa2bc5c0e3870a0f0d735773100b3e4",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "在 HD 面板中可开启 GitLab PAT 自动轮换，按默认 npm 配置和临期条件处理。"
+    "notes": "凭据面板使用统一表单和类型化接口，保留 GitLab PAT 自动轮换与诊断功能。"
   },
   {
     "id": "skill-stats",
     "name": "Skill Stats",
-    "version": "2.0.3",
-    "sha256": "c45dbc92cd905b3bec5c640c67e4d55665243d89ce755ffd9112574f190e24b6",
+    "version": "2.3.0",
+    "sha256": "b70acda1f3cc447b37424275d27bea11aaab8f1f23476e76dc1e75f8ae7bfdbf",
     "permissions": [
       "history",
       "filesystem",
@@ -45,13 +45,13 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "安全审计支持从本机配置目录重载 IOC 规则，更新规则无需更换程序。"
+    "notes": "技能排行和明细按需渲染，切回窗口时刷新。读取失败时保留上一次成功结果。"
   },
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.0.17",
-    "sha256": "391332548c54988cad785c55eab6f30fce04336de3deda0b4c3a78ed956f28c9",
+    "version": "2.1.0",
+    "sha256": "c0052d9021e806d41bcd7f504d0bcb619545817f8b8f708f72697dd3f3f58b4f",
     "permissions": [
       "history",
       "dialogs",
@@ -62,13 +62,13 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "笔记选区悬浮面板改为勾选结束后平滑出现，避免拖动过程闪烁跳动。"
+    "notes": "会话滚动时保留阅读位置，点击提示再显示新会话。修复共享摘录跳转、中文表格输入和阅读模式。"
   },
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.0.9",
-    "sha256": "e48a009ebdd22d690a4784e01accc7fd6c1e26595b76d1818ecd36854a4cafe7",
+    "version": "2.1.0",
+    "sha256": "ef3ac2fb3d04b0914fadbdb95037852e60780778613f4acf2b6802080549c9c4",
     "permissions": [
       "git",
       "filesystem",
@@ -80,24 +80,24 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "统一主工作区命名与主分支默认选择，左侧栏升级为语义化同步状态指示。"
+    "notes": "工作区与分支列表按需渲染，保留查看位置，修复任务启动后进度提前消失。"
   },
   {
     "id": "dev-quotes",
     "name": "开发金句 Dev Quotes",
-    "version": "1.0.0",
-    "sha256": "0542621c3aaba040df1e969e6da8de1e8edbfaebf2d3ab5fadd2f94abfc8c146",
+    "version": "1.1.0",
+    "sha256": "9e6fe3b4dbd2e74c4949e74594a0b96e713409fdf5a66fa445fe33a3f706021b",
     "permissions": [],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "卡片浏览、按主题或正文搜索、收藏，以及逐句回看开发金句。需要 Harness Desk 2.0.13 或更高版本。"
+    "notes": "阅读、搜索和收藏使用统一主题及 TypeScript 界面，保持离线可用。"
   },
   {
     "id": "harness-local",
     "name": "Harness Local",
-    "version": "0.1.6",
-    "sha256": "1771f41cf718988de43397cc2e65a498644316266abd464bc6f484cb5468af95",
+    "version": "0.2.0",
+    "sha256": "2de6635c6ed517dad9de84311a3f284674633e129996f7b59c71744648b6f2a0",
     "permissions": [
       "filesystem",
       "external",
@@ -106,6 +106,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "Avoid duplicating a port/PID across sibling services when one service (e.g., `app-canary`) has adopted or owns the port of another service (`app`): report `occupiedBy` and show `换端口启动` instead of duplicate `本区运行` rows."
+    "notes": "统一服务列表、按钮和错误提示。后台页面暂停刷新，回到页面时按需读取状态。"
   }
 ]
