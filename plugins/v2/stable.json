@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.3.1",
-    "sha256": "2536be1898e63ed68bc76a3fd31cb18526b5f7204a0627878af15500d447a522",
+    "version": "2.4.0",
+    "sha256": "5cd287df6ce1ee5dfca69eacc93f7c1cd40a359bee61a9e434cb828a8ae779b3",
     "permissions": [
       "history",
       "dialogs",
@@ -63,7 +63,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "修复设备互联默认端口冲突导致远程笔记服务无法启动的问题。请配合 Harness Connect 2.0.1 或更高版本使用。",
+    "notes": "本机和其他设备上的同一篇笔记共用彩色短编号，支持拖入多个本机会话，设备改名后列表自动更新。请同时更新 Harness Connect 至 2.1.0。",
     "label": "会话"
   },
   {
