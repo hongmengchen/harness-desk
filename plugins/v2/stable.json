@@ -67,8 +67,8 @@
   {
     "id": "git-branch-manager",
     "name": "Git Branch Manager",
-    "version": "2.1.0",
-    "sha256": "ef3ac2fb3d04b0914fadbdb95037852e60780778613f4acf2b6802080549c9c4",
+    "version": "2.2.0",
+    "sha256": "0e62fc86c3fee8a70e2d34f52ae1e2e2b3ca9a19c18bb6feedb632cf0cc76b89",
     "permissions": [
       "git",
       "filesystem",
@@ -80,7 +80,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "工作区与分支列表按需渲染，保留查看位置，修复任务启动后进度提前消失。"
+    "notes": "新增按仓库开启的无冲突快进同步。修复工作区丢弃变更，保留暂存内容，未跟踪文件移入 Windows 回收站。"
   },
   {
     "id": "dev-quotes",
