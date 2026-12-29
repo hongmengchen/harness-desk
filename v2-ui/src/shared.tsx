@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { Switch as Toggle, Button } from './hd/controls'
 import { X } from 'lucide-react'
 
 export function Dialog({ title, children, close, busy = false }: {
@@ -19,7 +20,7 @@ export function Dialog({ title, children, close, busy = false }: {
   }}>
     <div className="sheet">
       <header className="row"><h2 className="grow">{title}</h2>
-        <button disabled={busy} className="icon" onClick={close} aria-label="关闭对话框"><X/></button>
+        <Button variant="ghost" size="icon" disabled={busy} className="icon" onClick={close} aria-label="关闭对话框"><X/></Button>
       </header>
       {children}
     </div>
@@ -29,13 +30,12 @@ export function Dialog({ title, children, close, busy = false }: {
 export function Switch({ label, checked, change, disabled }: {
   label: string; checked: boolean; change: (value: boolean) => void; disabled?: boolean
 }) {
-  return <button role="switch" aria-label={label} aria-checked={!!checked} disabled={disabled}
-    className="switch" onClick={() => change(!checked)}/>
+  return <Toggle aria-label={label} checked={!!checked} disabled={disabled} onCheckedChange={change}/>
 }
 
 export function Notice({ error, dismiss }: { error: string; dismiss?: () => void }) {
   return error ? <div className="notice row" role="alert"><span className="grow">{error}</span>
-    {dismiss && <button className="icon" onClick={dismiss} aria-label="关闭提示"><X/></button>}
+    {dismiss && <Button variant="ghost" size="icon" className="icon" onClick={dismiss} aria-label="关闭提示"><X/></Button>}
   </div> : null
 }
 

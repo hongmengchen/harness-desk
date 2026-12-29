@@ -23,7 +23,8 @@
     "hd": "./src/hd.ts"
   },
   "scripts": {
-    "build": "node --disable-warning=ExperimentalWarning build.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs"
-  }
+    "build": "node --disable-warning=ExperimentalWarning build.mts",
+    "test": "pnpm run build && node --test tests/*.test.mjs"
+  },
+  "packageManager": "pnpm@11.27.0"
 }

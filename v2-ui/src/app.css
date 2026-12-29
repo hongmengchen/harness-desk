@@ -88,14 +88,6 @@ main { display: flex; flex-direction: column; min-height: 0; min-width: 0 }
 .segments { gap: 2px; border-radius: 8px; background: var(--panel); padding: 3px; border: 1px solid var(--line) }
 .segments button { border-color: transparent; background: transparent; color: var(--muted) }
 .segments button[aria-pressed=true] { background: var(--base); color: var(--ink); box-shadow: 0 1px 3px #0002 }
-button.switch {
-  border: 0; width: 32px; height: 19px; border-radius: 18px; background: var(--muted);
-  padding: 3px; flex: none; justify-content: flex-start;
-}
-.switch::before { content: ''; background: var(--base); width: 13px; height: 13px; border-radius: 50% }
-button.switch[aria-checked=true] { background: var(--accent) }
-button.switch[aria-checked=true]::before { transform: translateX(13px) }
-button.switch:not(:disabled):hover { box-shadow: 0 0 0 3px var(--tint) }
 .credits { font-size: 12px; margin-top: 24px }
 dialog {
   width: min(480px, 94vw); padding: 0; max-height: 92dvh; background: var(--base); border: 1px solid var(--line);

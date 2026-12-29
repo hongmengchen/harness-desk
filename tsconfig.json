@@ -8,13 +8,18 @@
     "noEmit": true,
     "skipLibCheck": true,
     "types": [
-      "vite/client"
-    ]
+      "vite/client",
+      "node"
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
     "runtime/**/*.tsx",
-    "plugin-api.ts"
+    "plugin-api.ts",
+    "v2/cli/**/*.ts",
+    "v2/cli/build.mts",
+    "v2/linked-service.cts"
   ]
 }

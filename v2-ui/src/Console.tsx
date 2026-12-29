@@ -1,3 +1,4 @@
+import { Button } from './hd/controls'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Plus, SquareTerminal, X } from 'lucide-react'
 import { errorText, invoke, subscribe, type Launch, type Plugin, type PtyEvent } from './host'
@@ -145,7 +146,7 @@ export function Console({ active, cwd, tools, request, count, usage }: Props) {
         <button aria-pressed={selected === tab.id} onClick={() => select(tab.id)} title={tab.cwd}>
           <SquareTerminal/>{tab.name}{tab.done && ' · 已退出'}
         </button>
-        <button className="icon" aria-label={'关闭 ' + tab.name} onClick={() => ask(tab)}><X/></button>
+        <Button variant="ghost" size="icon" className="icon" aria-label={'关闭 ' + tab.name} onClick={() => ask(tab)}><X/></Button>
       </div>)}
     </div>}
     <div className="terminal-body">
@@ -161,11 +162,11 @@ export function Console({ active, cwd, tools, request, count, usage }: Props) {
       </Suspense>
     </div>
     {current && <div className="term-path row"><span className="truncate" title={current.cwd}>{current.cwd}</span>
-      {current.done && (!current.plugin || tools.some(t => t.id === current.program)) && <button onClick={() => open.current?.(current)} disabled={pending}>重新运行</button>}</div>}
+      {current.done && (!current.plugin || tools.some(t => t.id === current.program)) && <Button variant="outline" size="sm" onClick={() => open.current?.(current)} disabled={pending}>重新运行</Button>}</div>}
     {closing && <Dialog title={'关闭 ' + closing.name + '？'} close={() => prompt(undefined)}>
       <p>关闭会结束此终端内的进程，未保存的内容可能丢失。</p>
-      <footer><button onClick={() => prompt(undefined)}>取消</button>
-        <button className="danger" onClick={() => close(closing)}>关闭终端</button></footer>
+      <footer><Button variant="outline" size="sm" onClick={() => prompt(undefined)}>取消</Button>
+        <Button variant="destructive" size="sm" className="danger" onClick={() => close(closing)}>关闭终端</Button></footer>
     </Dialog>}
   </div>
 }

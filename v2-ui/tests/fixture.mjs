@@ -86,6 +86,9 @@ function mockHost({ initialFailure, encodedPath }) {
           case 'hd_import_preview': return [{ id: 'git', name: '仓库', count: 3 }, { id: 'session', name: '会话', count: 5 }]
           case 'hd_import': return '导入了 ' + args.ids.length + ' 项'
           case 'hd_update': return '已检查更新'
+          case 'monitor_pin': case 'monitor_close': case 'monitor_focus':
+          case 'monitor_record': case 'monitor_open': return
+          case 'monitor_read': return window.activity ?? []
           case 'hd_focus': return
           case 'pty_open': {
             const id = 'tab-' + (++counter)
@@ -110,7 +113,7 @@ const frame = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"></h
   send({type:'hd:call', requestId:0, id:'fake', method:'init', args:[]})
   </script></body></html>`
 
-export async function setup(t, browser, { pet = false, initialFailure = false, encodedPath, width = 860, height = 560 } = {}) {
+export async function setup(t, browser, { pet = false, activity = false, initialFailure = false, encodedPath, width = 860, height = 560 } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, locale: 'zh-CN', serviceWorkers: 'block' })
   const page = await context.newPage()
   page.setDefaultTimeout(4500)
@@ -150,7 +153,7 @@ export async function setup(t, browser, { pet = false, initialFailure = false, e
     return route.fulfill({ contentType: type, body: await readFile(path) })
   })
   await page.addInitScript(mockHost, { initialFailure, encodedPath })
-  await page.goto('https://tauri.localhost/index.html' + (pet ? '?pet=1' : ''))
+  await page.goto('https://tauri.localhost/index.html' + (pet ? '?pet=1' : activity ? '?activity=1' : ''))
   return page
 }
 export const button = (p, name) => p.getByRole('button', { name, exact: true })

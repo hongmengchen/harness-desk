@@ -1,3 +1,4 @@
+import { Button } from './hd/controls'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, FolderGit2, GitBranch, Link2, LoaderCircle, RefreshCw, ShieldCheck } from 'lucide-react'
 import { errorText, invoke, subscribe } from './host'
@@ -40,8 +41,8 @@ function Review({ task, submit, pending }: {
   return <>
     <div className="row">
       <h2 className="grow">{task.phase === 'protected' ? '已保护' : '关联会话'} · {rows.length} 个</h2>
-      {editable && !!rows.length && <button disabled={confirm} onClick={() => change(all ? [] : rows.map(row => row.key))}>
-        {all ? '取消全选' : '整组选择'}</button>}
+      {editable && !!rows.length && <Button variant="outline" size="sm" disabled={confirm} onClick={() => change(all ? [] : rows.map(row => row.key))}>
+        {all ? '取消全选' : '整组选择'}</Button>}
     </div>
     {rows.map(row => <label className="session-row row" key={row.key} title={[row.workspace, row.id].filter(Boolean).join(' · ')}>
       {task.phase === 'ready' && <input type="checkbox" disabled={!editable || confirm}
@@ -75,11 +76,11 @@ function Review({ task, submit, pending }: {
         {task.local ? '清理本地资源，' : ''}删除 {remotes.length} 个远端分支。
       </div>}
       <footer ref={controls}>
-        {confirm && <button disabled={pending} onClick={() => ask(false)}>返回修改</button>}
-        <button className={confirm ? 'danger' : 'primary'} disabled={!allowed}
+        {confirm && <Button variant="outline" size="sm" disabled={pending} onClick={() => ask(false)}>返回修改</Button>}
+        <Button variant="outline" size="sm" className={confirm ? 'danger' : 'primary'} disabled={!allowed}
           onClick={() => confirm ? submit(args) : ask(true)}>
           {pending ? '正在提交…' : !confirm ? '复核清理范围' : permanent ? '确认清理并永久删除' : '确认清理'}
-        </button>
+        </Button>
       </footer>
     </>}
   </>
@@ -179,8 +180,8 @@ export function Linked() {
         {task.current && <pre>{task.current.cwd}{'\n'}{task.current.command}</pre>}
         {task.phase === 'error' && <p className="warning">后续操作已停止，已完成的步骤不会自动撤销。请核对后重新审查。</p>}
       </div>
-      <footer><button disabled={pending} onClick={() => refresh()}><RefreshCw/>刷新状态</button>
-        <button onClick={() => show(false)}>{busy ? '转入后台' : '返回工具'}</button></footer>
+      <footer><Button variant="outline" size="sm" disabled={pending} onClick={() => refresh()}><RefreshCw/>刷新状态</Button>
+        <Button variant="outline" size="sm" onClick={() => show(false)}>{busy ? '转入后台' : '返回工具'}</Button></footer>
     </Dialog>}
   </>
 }

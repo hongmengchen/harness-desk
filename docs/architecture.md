@@ -1,14 +1,20 @@
 # 桌面与终端的代码边界
 
-## 修改应放在哪里
+## v2 桌面端
+
+主窗口和动态侧窗由 `src-tauri` 创建。前端在 `v2-ui`，使用 TanStack Router 的内存历史保留已打开的插件和终端。窗口命令经 `src/host.ts` 调用。动态侧窗仅能读取精简状态、切换置顶、关闭自身和返回主窗口。
+
+React 页面使用 `src/hd` 的控件和主题。共享来源在 harness-core 的 `ui` 和 `theme`，由 `pnpm run sync:ui` 更新。注册新插件方法时，同步插件清单、原生实现和 Core 的接口模型。生成器只在开发期运行。详见 [接口和 UI 约定](https://github.com/hongmengchen/harness-core/blob/main/v2/STACK.md)。
+
+## 旧版桌面与终端的职责
 
 | 目录或模块 | 负责的行为 | 验证入口 |
 | --- | --- | --- |
-| Harness Core 的 desktop | 服务握手、工作进程、生命周期、托盘状态、更新策略和笔记提醒的数据校验 | npm test |
+| Harness Core 的 desktop | 服务握手、工作进程、生命周期、托盘状态、更新策略和笔记提醒的数据校验 | pnpm test |
 | Harness Core 的 terminal 与 npmrelease | 终端插件清单、宿主提示、令牌状态和平台包校验 | go test ./... |
-| Desk 的 desktop 与 runtime | 解压工作线程、终端流量控制、窗口管理、插件权限与交互 | npm test 和 npm run build |
-| Sessions | 项目归组、会话树、日志定位、笔记和各 Agent 适配 | npm run build:index 后 npm test |
-| Git Branch Manager | Git 查询、工作树状态、清理复核与进度 | npm test，包含临时仓库测试 |
+| Desk 的 desktop 与 runtime | 解压工作线程、终端流量控制、窗口管理、插件权限与交互 | pnpm test 和 pnpm run build |
+| Sessions | 项目归组、会话树、日志定位、笔记和各 Agent 适配 | pnpm run build:index 后 pnpm test |
+| Git Branch Manager | Git 查询、工作树状态、清理复核与进度 | pnpm test，包含临时仓库测试 |
 | Skill Stats | Go 统计、SQLite 解析缓存和各入口的展示 | go test ./... 和 go test -tags plugin ./... |
 | Harness Terminal 与三个令牌工具 | 终端交互、工具自己的配置与认证逻辑 | 各仓 go test ./... 和 go vet ./... |
 
@@ -17,8 +23,8 @@
 ## 开发与分发
 
 - 保留 Electron 的窗口、托盘、内置 Node、xterm 和 ConPTY 接口。第三方 Web 页面无权直接启动终端。TypeScript 检查覆盖新模块，旧 CommonJS 仍能被插件和 CLI 直接加载。
-- 三个 Electron 项目使用 Node 24 和仓库自己的 .npmrc 执行 `npm ci`。执行 `npm run build:runtime` 会编译公共库与本仓 desktop 目录里的 .cts 文件，再检查 TS/TSX。输出写入 runtime 下明确列入 .gitignore 的文件，不能在此修改生成代码。不要让插件在运行时加载兄弟仓库。
-- 更新共享库时先通过核心库 CI，推送可访问的 Git 提交。消费端使用同一个完整提交号。npm 项目更新 package.json 和 package-lock.json 中的 Git 依赖，Go 项目执行 `go get github.com/hongmengchen/harness-core@<commit>` 并检查 go.mod、go.sum。终端仓库还要将 ci.yml 的可复用工作流引用锁定为该完整提交号。用 `GOWORK=off` 复验，避免本地工作区遮蔽真实依赖。
+- 三个 Electron 项目使用 Node 24 和仓库内的 pnpm-workspace.yaml 执行 `pnpm install --frozen-lockfile`。执行 `pnpm run build:runtime` 会编译公共库与本仓 desktop 目录里的 .cts 文件，再检查 TS/TSX。输出写入 runtime 下明确列入 .gitignore 的文件，不能在此修改生成代码。不要让插件在运行时加载兄弟仓库。
+- 更新共享库时先通过核心库 CI，推送可访问的 Git 提交。消费端使用同一个完整提交号。pnpm 项目更新 package.json 和 pnpm-lock.yaml 中的 Git 依赖，Go 项目执行 `go get github.com/hongmengchen/harness-core@<commit>` 并检查 go.mod、go.sum。终端仓库还要将 ci.yml 的可复用工作流引用锁定为该完整提交号。用 `GOWORK=off` 复验，避免本地工作区遮蔽真实依赖。
 - 提交前测试独立应用与插件的兼容性。先更新负责打包的 Desk 工作流，再分发使用新文件的工具。版本回退时一起还原源代码和锁文件。兼容性改变应单独升级协议版本。
 
 ## 性能与安全边界

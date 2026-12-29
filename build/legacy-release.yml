@@ -10,14 +10,17 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+        with:
+          version: 11.27.0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
       - run: npm install --global npm@11.6.0
-      - run: npm ci
-      - run: npm test
-      - run: npm run dist
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test
+      - run: pnpm run dist
       - uses: actions/upload-artifact@v4
         with:
           name: windows-release
@@ -30,15 +33,18 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+        with:
+          version: 11.27.0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
       - run: npm install --global npm@11.6.0
-      - run: npm ci
-      - run: npm run test:node
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test:node
       - run: sips -z 1024 1024 assets/icon.png --out assets/icon-mac.png
-      - run: npm run dist:mac
+      - run: pnpm run dist:mac
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       # Explicit ad-hoc signing is configured in package.json; no certificate is required.

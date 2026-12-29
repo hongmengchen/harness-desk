@@ -1,3 +1,4 @@
+import { Button, Input } from './hd/controls'
 import gt from 'semver/functions/gt'
 import valid from 'semver/functions/valid'
 import type { Usage } from './usage'
@@ -137,13 +138,13 @@ export function Plugins(props: Props) {
           <Switch label="自动下载并安装最新插件" checked={autoUpdate} disabled={!!busy && !batch?.active}
             change={setAutoUpdate}/>
         </label>
-        {eligibleUpdates.length > 0 && <button className="primary plugin-action-btn" disabled={!!busy || !!batch?.active}
+        {eligibleUpdates.length > 0 && <Button variant="default" size="sm" className="primary plugin-action-btn" disabled={!!busy || !!batch?.active}
           onClick={() => void updateBatch(eligibleUpdates)}>
           <Download size={14}/>全部更新 ({eligibleUpdates.length})
-        </button>}
-        <button onClick={refresh} disabled={checking || !!busy}>
+        </Button>}
+        <Button variant="outline" size="sm" onClick={refresh} disabled={checking || !!busy}>
           <RefreshCw className={checking ? 'spin' : ''}/>检查更新
-        </button>
+        </Button>
       </div>
     </header>
     {batch && <section className={'plugin-progress-card' + (batch.failed.length ? ' has-error' : batch.active ? '' : ' is-done')} role="status">
@@ -152,12 +153,12 @@ export function Plugins(props: Props) {
           ? `正在更新 ${batch.currentName}…`
           : batch.message}</strong>
         <span className="tabular muted">{batch.done} / {batch.total}</span>
-        {!batch.active && batch.failed.length > 0 && <button className="plain accent"
+        {!batch.active && batch.failed.length > 0 && <Button variant="ghost" size="sm" className="plain accent"
           onClick={() => {
             const retryTargets = batch.failed.map(f => installed.get(f.id)).filter((p): p is Plugin => !!p)
             void updateBatch(retryTargets)
-          }}>重试失败项</button>}
-        {!batch.active && !batch.failed.length && <button className="plain muted" onClick={() => setBatch(null)}>知道了</button>}
+          }}>重试失败项</Button>}
+        {!batch.active && !batch.failed.length && <Button variant="ghost" size="sm" className="plain muted" onClick={() => setBatch(null)}>知道了</Button>}
       </div>
       {batch.active && <div className="plugin-progress-track"><div className="plugin-progress-fill" style={{ width: `${Math.max(8, percent)}%` }}/></div>}
     </section>}
@@ -167,13 +168,13 @@ export function Plugins(props: Props) {
         {label}<small className="tabular">{[plugins, catalog, updates][i].length}</small>
       </button>)}
       <div className="grow"/>
-      <label className="search row"><Search size={15}/><input type="search" value={query}
+      <label className="search row"><Search size={15}/><Input type="search" value={query}
         aria-label="搜索插件" placeholder="搜索名称或 ID" onChange={e => search(e.target.value)}/></label>
     </div>
     {!results.length && <div className="empty compact">
-      {query ? <>没有匹配的插件<button onClick={() => search('')}>清空搜索</button></>
+      {query ? <>没有匹配的插件<Button variant="outline" size="sm" onClick={() => search('')}>清空搜索</Button></>
         : checking && filter !== '已安装' ? '正在获取插件目录…'
-        : filter === '已安装' ? <>还没有安装插件<button onClick={() => choose('发现')}>发现插件</button></>
+        : filter === '已安装' ? <>还没有安装插件<Button variant="outline" size="sm" onClick={() => choose('发现')}>发现插件</Button></>
         : catalogError ? '无法确认目录，请重新检查。' : filter === '可更新' ? '暂无可用更新' : '目录暂时为空'}
     </div>}
     {results.map(item => {
@@ -199,19 +200,19 @@ export function Plugins(props: Props) {
             {running && <span className="accent">请先关闭此插件的终端</span>}
           </div>
         </div>
-        {p?.enabled && <button className="plain open-tool" onClick={() => open(p)}>打开</button>}
+        {p?.enabled && <Button variant="ghost" size="sm" className="plain open-tool" onClick={() => open(p)}>打开</Button>}
         {p && <Switch label={'启用 ' + p.name} checked={p.enabled} disabled={!!busy || running}
           change={enabled => void run('toggle', () => invoke('hd_toggle', { id: p.id, enabled }), p.id)}/>}
-        {quickUpdate && entry && <button className="primary plugin-action-btn" disabled={!!busy}
+        {quickUpdate && entry && <Button variant="default" size="sm" className="primary plugin-action-btn" disabled={!!busy}
           onClick={() => void installOne(p.id, entry.version)}>
           {isUpdating ? <><RefreshCw size={13} className="spin"/>更新中…</>
             : isDone ? <><Check size={13}/>已更新</>
             : <>更新</>}
-        </button>}
-        <button className={!p || (upgrade && !p.locked && !running && extraPerm) ? 'primary' : ''}
+        </Button>}
+        <Button variant="outline" size="sm" className={!p || (upgrade && !p.locked && !running && extraPerm) ? 'primary' : ''}
           onClick={() => select(item.id)} aria-label={'管理 ' + item.name}>
           {!p ? '安装' : extraPerm && upgrade ? '审核更新' : '管理'}<ChevronRight/>
-        </button>
+        </Button>
       </section>
     })}
     {selectedItem && <Details {...props} running={inUse.has(selectedItem.id)} key={JSON.stringify([selectedItem.id, entries.get(selectedItem.id)])} p={installed.get(selectedItem.id)}
@@ -259,14 +260,14 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
           <div className="grow"><strong>{p.gui ? '图形界面' : '终端入口'}</strong>
             {check && <p role="status">{statuses.get(check.status) ?? check.status}　{check.message}</p>}
           </div>
-          <button disabled={!!busy || !p.enabled} onClick={() => run('check', async () => result(await invoke('hd_check', { id })))}>
+          <Button variant="outline" size="sm" disabled={!!busy || !p.enabled} onClick={() => run('check', async () => result(await invoke('hd_check', { id })))}>
             <Check/>{busy === 'check' ? '检查中…' : '检查状态'}
-          </button>
+          </Button>
         </div>
         <div className="setting">
           <div className="row wrap">
-            <button type="button" disabled={!!busy} onClick={() => diagnostics('open-logs')}><FolderOpen/>打开插件日志目录</button>
-            <button type="button" disabled={!!busy} onClick={() => diagnostics('copy')}><Copy/>复制诊断信息</button>
+            <Button variant="outline" size="sm" type="button" disabled={!!busy} onClick={() => diagnostics('open-logs')}><FolderOpen/>打开插件日志目录</Button>
+            <Button variant="outline" size="sm" type="button" disabled={!!busy} onClick={() => diagnostics('copy')}><Copy/>复制诊断信息</Button>
           </div>
           {diagnosticsStatus && <p role="status">{diagnosticsStatus}</p>}
         </div>
@@ -289,16 +290,16 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
           请核对版本和权限。受信任的本机程序能以当前用户身份运行。</>}
     </p>}
     <footer>{op ? <>
-      <button disabled={!!busy} onClick={() => confirm(undefined)}>取消</button>
-      <button className={op === 'uninstall' ? 'danger' : 'primary'} disabled={!!busy || running}
-        onClick={() => apply(op)}>{busy ? '处理中…' : '确认' + verbs[op]}</button>
+      <Button variant="outline" size="sm" disabled={!!busy} onClick={() => confirm(undefined)}>取消</Button>
+      <Button variant="outline" size="sm" className={op === 'uninstall' ? 'danger' : 'primary'} disabled={!!busy || running}
+        onClick={() => apply(op)}>{busy ? '处理中…' : '确认' + verbs[op]}</Button>
     </> : <>
-      {p && !p.builtin && <button className="plain warning" disabled={!!busy || p.locked || running} onClick={() => confirm('uninstall')}>卸载</button>}
+      {p && !p.builtin && <Button variant="ghost" size="sm" className="plain warning" disabled={!!busy || p.locked || running} onClick={() => confirm('uninstall')}>卸载</Button>}
       <div className="grow"/>
-      {p && <button disabled={!!busy || p.locked || running} onClick={() => confirm('rollback')}>回退版本</button>}
-      {canInstall && <button className="primary" disabled={!!busy || running} onClick={() => confirm(p ? 'update' : 'install')}>
+      {p && <Button variant="outline" size="sm" disabled={!!busy || p.locked || running} onClick={() => confirm('rollback')}>回退版本</Button>}
+      {canInstall && <Button variant="default" size="sm" className="primary" disabled={!!busy || running} onClick={() => confirm(p ? 'update' : 'install')}>
         {p ? '更新至' : '安装'} v{entry.version}
-      </button>}
+      </Button>}
     </>}</footer>
   </Dialog>
 }

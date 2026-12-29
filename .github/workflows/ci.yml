@@ -22,24 +22,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+        with:
+          version: 11.27.0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
       - run: ./src-tauri/src/legacy.test.ps1
         shell: pwsh
-      - run: npm --prefix v2/cli test
+      - run: pnpm -C v2/cli run test
       - run: node --test sdk/v2/sdk.test.cjs
       - name: Test v2 shell, lifecycle and terminal
         working-directory: v2-ui
         run: |
-          npm ci --ignore-scripts
-          npm test
-      - run: npm ci
-      - run: npm test
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm run test
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test
       - name: Verify native session selection against a synthetic window
-        run: npm run test:uia
-      - run: npm run dist
+        run: pnpm run test:uia
+      - run: pnpm run dist
       - name: Verify packaged foreground observer
         shell: pwsh
         run: |
@@ -58,9 +61,9 @@ jobs:
       - name: Smoke test including the Windows tray panel
         run: |
           $env:HD_TRAY_SMOKE = '1'
-          npm run smoke
-      - run: npm run test:tray
-      - run: npm run test:settings
+          pnpm run smoke
+      - run: pnpm run test:tray
+      - run: pnpm run test:settings
       - name: Current-user installation smoke test
         run: |
           $setup = (Get-Item release/*-Setup-*.exe).FullName
@@ -115,7 +118,10 @@ jobs:
           $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Filter "$name.exe" -Recurse | Select-Object -First 1
           if (!$exe) { throw '1.2.0 did not install' }
           $env:NODE_PATH = "$env:RUNNER_TEMP\probe\node_modules"
-          npm install --prefix "$env:RUNNER_TEMP\probe" --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          $probe = Join-Path $env:RUNNER_TEMP 'probe'
+          New-Item -ItemType Directory -Path $probe -Force | Out-Null
+          Set-Content -LiteralPath (Join-Path $probe 'package.json') -Value '{"private":true}'
+          pnpm --dir $probe add --save-exact --ignore-scripts playwright-core@1.58.2
           node scripts/upgrade-ci.cjs $exe.FullName
           if ($LASTEXITCODE) { throw 'Update failed' }
       - name: Checksums
