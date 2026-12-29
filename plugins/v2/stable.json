@@ -113,15 +113,15 @@
   {
     "id": "harness-connect",
     "name": "Harness Connect",
-    "version": "2.0.1",
-    "sha256": "052ae1ded87df1fe3572212512e6466c38cb7f760ac08a53840eafd625833d06",
+    "version": "2.1.0",
+    "sha256": "301fc0f10b751642beab76571cf4b63a42c6d86dd3f759746590702a0f218e77",
     "permissions": [
       "lan"
     ],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "首次配对遇到默认端口冲突时自动换用空闲端口。监听失败可一键换端口，不再显示无效的配对倒计时。建议同时更新会话工具至 2.3.1 或更高版本。",
+    "notes": "设备改名后已配对列表自动更新，重新连通后补上最新名称。请在两台设备同时更新会话工具至 2.4.0。",
     "label": "设备互联",
     "minDeskVersion": "2.2.0"
   }
