@@ -107,5 +107,18 @@
     "platform": "win32-x64",
     "builtin": false,
     "notes": "统一服务列表、按钮和错误提示。后台页面暂停刷新，回到页面时按需读取状态。"
+  },
+  {
+    "id": "harness-connect",
+    "name": "Harness Connect",
+    "version": "2.0.0",
+    "sha256": "dccf98f8cc2efb1355dfbab45cc0b766cc5aa8e30b6599b73b12a9f7c44e0386",
+    "permissions": [
+      "lan"
+    ],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": false,
+    "notes": "设备互联可在局域网内配对两台电脑，按篇授权会话笔记。需 HD 2.2.0 和会话工具 2.3.0 或更高版本。"
   }
 ]
