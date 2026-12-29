@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.1.0",
-    "sha256": "c0052d9021e806d41bcd7f504d0bcb619545817f8b8f708f72697dd3f3f58b4f",
+    "version": "2.2.0",
+    "sha256": "c2f2056c11160c2d1d5e7c2e0c9bf154683f6c445d50d3f6fd2291c7d078ca7f",
     "permissions": [
       "history",
       "dialogs",
@@ -62,7 +62,7 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "会话滚动时保留阅读位置，点击提示再显示新会话。修复共享摘录跳转、中文表格输入和阅读模式。"
+    "notes": "点待办前的六点手柄可选「已取消」。原文和子任务保留，已取消项不再提醒，不计入完成率，随时可恢复。"
   },
   {
     "id": "git-branch-manager",
