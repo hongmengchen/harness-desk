@@ -1,6 +1,6 @@
 {
   "name": "@hongmengchen/harness-desk",
-  "version": "2.0.0-beta.4",
+  "version": "2.1.0",
   "description": "Harness Desk 2 本地插件命令行",
   "private": true,
   "type": "module",
@@ -23,7 +23,8 @@
     "hd": "./src/hd.ts"
   },
   "scripts": {
-    "build": "node --disable-warning=ExperimentalWarning build.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs"
-  }
+    "build": "node --disable-warning=ExperimentalWarning build.mts",
+    "test": "pnpm run build && node --test tests/*.test.mjs"
+  },
+  "packageManager": "pnpm@11.27.0"
 }

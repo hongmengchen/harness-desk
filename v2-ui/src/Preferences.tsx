@@ -1,3 +1,4 @@
+import { Button } from './hd/controls'
 import { useState } from 'react'
 import { Download, Monitor, Moon, RefreshCw, Sun } from 'lucide-react'
 import { invoke, type ImportSource, type LegacyApp, type Settings, type UpdateStatus } from './host'
@@ -68,13 +69,13 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
       {apps?.length === 0 && <p role="status">没有找到可卸载的旧版应用。</p>}
     </div>
       <div className="row">
-        <button onClick={inspect} disabled={!!busy}><Download/>{busy === 'preview' ? '读取中…' : '预览导入'}</button>
-        <button disabled={!!busy} onClick={() => run('legacy', inspectLegacy)}>{busy === 'legacy' ? '检查中…' : '检查旧版'}</button>
+        <Button variant="outline" size="sm" onClick={inspect} disabled={!!busy}><Download/>{busy === 'preview' ? '读取中…' : '预览导入'}</Button>
+        <Button variant="outline" size="sm" disabled={!!busy} onClick={() => run('legacy', inspectLegacy)}>{busy === 'legacy' ? '检查中…' : '检查旧版'}</Button>
       </div>
     </div>
     {apps?.map(app=><div key={app.id} className="setting row">
       <div className="grow"><strong>{app.name} · {app.version}</strong></div>
-      <button disabled={!!busy} onClick={()=>{verified('');setTarget(app)}}>核验迁移…</button>
+      <Button variant="outline" size="sm" disabled={!!busy} onClick={()=>{verified('');setTarget(app)}}>核验迁移…</Button>
     </div>)}
     {target && <Dialog title={verification ? "确认卸载旧版" : "核验迁移数据"} busy={!!busy} close={()=>setTarget(undefined)}>
       <div className="sheet-body"><strong>{target.name} · {target.version}</strong>
@@ -82,16 +83,16 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
       <p>将核对仓库路径、设置文件和笔记，备份旧配置后打开原卸载程序。新版设置优先，旧插件、授权和自动任务不会复制。请确认需要的数据已在新版可用。</p>
       {verification && <p role="status">{verification}</p>}
       <Notice error={error}/></div>
-      <footer><button disabled={!!busy} onClick={()=>setTarget(undefined)}>取消</button>
-      {!verification ? <button disabled={!!busy} onClick={()=>run('verify-legacy',async()=>{
+      <footer><Button variant="outline" size="sm" disabled={!!busy} onClick={()=>setTarget(undefined)}>取消</Button>
+      {!verification ? <Button variant="outline" size="sm" disabled={!!busy} onClick={()=>run('verify-legacy',async()=>{
         const message=await invoke('legacy_apps',{id:target.id})
         if(typeof message==='string') verified(message)
-      })}>{busy?'核验中…':'开始核验'}</button> : <button disabled={!!busy} onClick={()=>run('retire',async()=>{
+      })}>{busy?'核验中…':'开始核验'}</Button> : <Button variant="outline" size="sm" disabled={!!busy} onClick={()=>run('retire',async()=>{
         const message=await invoke('legacy_apps',{id:target.id,remove:true})
         if(typeof message==='string') report(message)
         setTarget(undefined)
         await inspectLegacy()
-      })}>{busy?'核验或卸载中…':'确认备份并卸载'}</button>}</footer>
+      })}>{busy?'核验或卸载中…':'确认备份并卸载'}</Button>}</footer>
     </Dialog>}
     <h3>应用更新</h3>
     <div className="setting row wrap">
@@ -101,10 +102,10 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
           {updateStatus?.percent !== undefined && `（${updateStatus.percent}%）`}</p>
         {updateStatus?.percent !== undefined && <progress className="update-progress" aria-label="应用更新进度" max={100} value={updateStatus.percent}/>}
       </div>
-      <button disabled={!!busy || ['checking','downloading','installing'].includes(updateStatus?.state || '')} onClick={() => run('update', async () => {
+      <Button variant="outline" size="sm" disabled={!!busy || ['checking','downloading','installing'].includes(updateStatus?.state || '')} onClick={() => run('update', async () => {
         setUpdate(await invoke('hd_update') || '服务未返回更新信息。')
       })}><RefreshCw className={busy === 'update' || ['checking','downloading','installing'].includes(updateStatus?.state || '') ? 'spin' : ''}/>
-        {updateStatus?.state === 'error' ? '重试更新' : updateStatus?.state === 'ready' ? '已准备重启' : '检查更新'}</button>
+        {updateStatus?.state === 'error' ? '重试更新' : updateStatus?.state === 'ready' ? '已准备重启' : '检查更新'}</Button>
     </div>
     {updateStatus?.body && <ReleaseNotes notes={updateStatus.body}/>}
     <p className="credits">砚青 · Yanqing © hongmengchen　CC BY 4.0</p>
@@ -120,9 +121,9 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
         </label>)}
         <Notice error={error}/>
       </div>
-      <footer><button disabled={!!busy} onClick={() => show(undefined)}>取消</button>
-        <button className="primary" onClick={migrate} disabled={!selected.length || !!busy}>
-          {busy ? '导入中…' : '确认导入'}</button></footer>
+      <footer><Button variant="outline" size="sm" disabled={!!busy} onClick={() => show(undefined)}>取消</Button>
+        <Button variant="default" size="sm" className="primary" onClick={migrate} disabled={!selected.length || !!busy}>
+          {busy ? '导入中…' : '确认导入'}</Button></footer>
     </Dialog>}
   </article>
 }

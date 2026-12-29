@@ -86,7 +86,12 @@ for(const name of repo===host?[host,'hd-sdk','create-hd-plugin']:[repo]){
    for(const mod of ['codex-index','codex-hook','antigravity'])copy(base,'electron/'+mod+'.cjs')
  }
  const dep='@anthropic-ai/claude-agent-sdk'
- pkg.dependencies={[dep]:read(path.join(src,'package-lock.json')).packages['node_modules/'+dep].version}
+ // New checkouts pin the runtime SDK exactly. Historical releases only had an npm lock.
+ const sdkVersion=fs.existsSync(path.join(src,'pnpm-lock.yaml'))
+   ? read(path.join(src,'package.json')).dependencies[dep]
+   : read(path.join(src,'package-lock.json')).packages['node_modules/'+dep].version
+ assert(/^\d+\.\d+\.\d+(-[\w.-]+)?$/.test(sdkVersion),'Pin the SDK before packaging')
+ pkg.dependencies={[dep]:sdkVersion}
  const file=path.join(dir,'electron/harness-history.cjs')
  const history=fs.readFileSync(file,'utf8')
  assert(history.includes('./sdk.mjs'))

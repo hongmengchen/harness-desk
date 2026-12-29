@@ -1,6 +1,8 @@
+import { Button } from './hd/controls'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { asset, errorText, invoke, subscribe, type Focus, type Plugin, type Settings } from './host'
+import { report } from './activity'
 import { Mark } from './brand'
 
 type Props = {
@@ -34,7 +36,7 @@ export function PluginFrame(props: Props) {
       <Mark id={props.plugin.id} size={36}/>
       <strong>{props.plugin.name} 无法载入</strong>
       <p role="alert">{error || String(target)}</p>
-      <button onClick={() => { fail(''); retry(n => n + 1) }}><RefreshCw/>重新载入</button>
+      <Button variant="outline" size="sm" onClick={() => { fail(''); retry(n => n + 1) }}><RefreshCw/>重新载入</Button>
     </div>
   }
   return <Frame key={attempt} {...props} target={target} fail={fail}/>
@@ -79,9 +81,17 @@ function Frame({ plugin, active, foreground, theme, project, focus, target, fail
       const reply = { type: 'hd:reply', requestId }
       try {
         const value = await request(id, input)
-        if (live) post({ ...reply, value })
+        if (live) {
+          if (input.type === 'hd:call') report(id, input.method, value)
+          post({ ...reply, value })
+        }
       } catch (reason) {
-        if (live) post({ ...reply, error: errorText(reason) })
+        if (live) {
+          if (input.type === 'hd:call' && id === 'git-branch-manager' && input.method === 'sync') {
+            report(id, 'sync-failed')
+          }
+          post({ ...reply, error: errorText(reason) })
+        }
       }
     }
     window.addEventListener('message', receive)

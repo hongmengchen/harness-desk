@@ -43,8 +43,8 @@ hd --dev 'D:\src\harness-desk' inspect skill-stats --json
 
 ```powershell
 node ./src/hd.ts --version
-npm test
-npm pack ./dist --ignore-scripts
+pnpm test
+pnpm --dir dist pack --ignore-scripts
 ```
 
-`npm run build` 使用 Node 内置的 TypeScript 擦除功能，生成独立的 `dist/`。本地源码包保持 private。可分发包为 `dist/` 中的 `@hongmengchen/harness-desk`，仅包含普通 ESM 入口、元数据、说明和许可证，不含安装脚本、桌面程序或插件。
+`pnpm run build` 使用 Node 内置的 TypeScript 擦除功能，生成独立的 `dist/`。本地源码包保持 private。可分发包为 `dist/` 中的 `@hongmengchen/harness-desk`，仅包含普通 ESM 入口、元数据、说明和许可证，不含安装脚本、桌面程序或插件。

@@ -49,6 +49,12 @@ type Id = { id: string }
 type Size = { cols: number; rows: number }
 export interface LegacyApp { id:string; name:string; version:string; path:string }
 type Commands = {
+  monitor_open: [undefined, void]
+  monitor_record: [Id & { status: string }, void]
+  monitor_read: [undefined, import('./activity').Signal[]]
+  monitor_focus: [Id, void]
+  monitor_close: [undefined, void]
+  monitor_pin: [{ pinned: boolean }, void]
   legacy_apps: [{id:string|null; remove?:boolean}, LegacyApp[] | string]
   hd_state: [undefined, State]
   hd_linked: [{ action: 'state'; data: null } | { action: 'execute'; data: Selection }, LinkedTask | null]
@@ -75,6 +81,7 @@ type Commands = {
   pty_close: [Id, unknown]
 }
 type Events = {
+  'hd-monitor-focus': string
   'hd-plugin': Id & { event: string; value: unknown }
   'hd-alert': Alert
   'hd-focus': Focus

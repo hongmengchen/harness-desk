@@ -128,9 +128,15 @@ Windows 左键单击托盘图标可打开快捷面板，查看已启用工具、
 
 ## 开发
 
+### Desk v2
+
+桌面端使用 Rust、Tauri 2 和 TypeScript。需要 Windows x64、Node.js 24 与 pnpm 11.27.0。在 `v2-ui` 目录执行 `pnpm install --frozen-lockfile` 和 `pnpm test`。动态侧窗默认关闭，从侧栏打开，点击状态会返回主窗口。插件接口和共享组件从 [Harness Core 的桌面技术栈说明](https://github.com/hongmengchen/harness-core/blob/main/v2/STACK.md) 同步。完整打包和隔离测试按 [v2 构建指南](https://github.com/hongmengchen/harness-core/blob/main/v2/BUILD.md) 执行。
+
+### 旧版 Electron 兼容构建
+
 模块归属、依赖升级和性能验证见[架构与开发说明](docs/architecture.md)。
 
-使用 Windows x64 和 Node.js 24。依次运行 `npm ci`、`npm test`、`npm run build`、`npm run smoke` 和 `npm start`。构建会下载官方插件并校验 SHA256，也可设置 `PLUGIN_DIR` 指向已下载三个 ZIP 的目录。`npm run dist` 生成 NSIS 安装包。
+使用 Windows x64 和 Node.js 24。依次运行 `pnpm install --frozen-lockfile`、`pnpm test`、`pnpm run build`、`pnpm run smoke` 和 `pnpm start`。构建会下载官方插件并校验 SHA256，也可设置 `PLUGIN_DIR` 指向已下载三个 ZIP 的目录。`pnpm run dist` 生成 NSIS 安装包。
 
 在主分支运行 [Release channels](.github/workflows/release.yml)。Windows x64 为当前发布平台，保留 macOS 构建资料。
 
@@ -138,7 +144,7 @@ Windows 左键单击托盘图标可打开快捷面板，查看已启用工具、
 
 ## 构建依赖
 
-使用 Node.js 24 和 npm，保留仓库的 .npmrc。项目显式声明所需的 peer 依赖，跳过未使用的 Squirrel.Windows 打包链。lockfile 固定 NSIS 使用的 ASAR、glob、tar 和 minimatch 修复版本。升级 electron-builder 时复核 overrides 和应用所需的 peer 依赖，运行 `npm audit` 和 Windows 工作流。该工作流会校验 latest.yml 中的版本、安装包名称与 SHA512 以及增量更新文件。
+使用 Node.js 24 和 pnpm 11.27.0，保留仓库的 pnpm-workspace.yaml。项目显式声明所需的 peer 依赖，跳过未使用的 Squirrel.Windows 打包链。lockfile 固定 NSIS 使用的 ASAR、glob、tar 和 minimatch 修复版本。升级 electron-builder 时复核 overrides 和应用所需的 peer 依赖，运行 `pnpm audit` 和 Windows 工作流。该工作流会校验 latest.yml 中的版本、安装包名称与 SHA512 以及增量更新文件。
 
 ## 开源许可
 

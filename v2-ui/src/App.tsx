@@ -1,6 +1,6 @@
 import './app.css'
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { ArrowUpCircle, Bell, Blocks, Check, ChevronRight, FolderOpen, RefreshCw, Settings2, SquareTerminal, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { ArrowUpCircle, Bell, Radio, Blocks, Check, ChevronRight, FolderOpen, RefreshCw, Settings2, SquareTerminal, X } from 'lucide-react'
 import { Mark, logo } from './brand'
 import { Console, type Request } from './Console'
 import { Linked } from './Linked'
@@ -11,9 +11,12 @@ import { Plugins, indexPlugins } from './Plugins'
 import { useAutoUpdater } from './autoUpdate'
 import { Preferences } from './Preferences'
 import { Dialog, Notice, type Run } from './shared'
-import { errorText, invoke, subscribe, type Alert, type Entry, type Focus, type Plugin, type State, type UpdateStatus } from './host'
+import { errorText, invoke, subscribe, type Alert, type Focus, type Plugin, type State, type UpdateStatus } from './host'
 
-type Page = 'terminal' | 'plugins' | 'settings' | `tool:${string}`
+import { useQuery } from '@tanstack/react-query'
+import { usePage, type Page } from './navigation'
+import { report } from './activity'
+import { Button } from './hd/controls'
 type Message = Alert & { key: number; time: string; unread: boolean }
 const toolPage = (id: string): Page => `tool:${id}`
 const clock = () => new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
@@ -28,31 +31,25 @@ function watchVisibility(change: () => void) {
 }
 
 function useDirectory(enabled: boolean) {
-  const [entries, set] = useState<Entry[]>([])
-  const [error, fail] = useState('')
-  const [checked, stamp] = useState('')
-  const [checking, wait] = useState(false)
-  const inflight = useRef(false)
-  const refresh = useCallback(async () => {
-    if (inflight.current) return
-    inflight.current = true
-    wait(true)
-    try {
-      const list = await invoke('hd_catalog')
-      if (!Array.isArray(list)) throw Error('插件目录暂不可用。')
-      set(list)
-      fail('')
-      stamp(clock())
-    } catch (reason) { fail('目录刷新失败。' + errorText(reason)) }
-    finally { wait(false); inflight.current = false }
-  }, [])
-  useEffect(() => {
-    if (!enabled) return
-    void refresh()
-    const timer = setInterval(refresh, 4 * 60 * 60 * 1000)
-    return () => clearInterval(timer)
-  }, [enabled, refresh])
-  return { catalog: entries, catalogError: error, checked, checking, refresh }
+  const directory = useQuery({
+    queryKey: ['desk', 'catalog'],
+    enabled,
+    queryFn: async () => {
+      const entries = await invoke('hd_catalog')
+      if (!Array.isArray(entries)) throw Error('插件目录暂不可用。')
+      return entries
+    },
+    staleTime: 4 * 60 * 60 * 1000,
+    refetchInterval: 4 * 60 * 60 * 1000,
+    networkMode: 'offlineFirst'
+  })
+  return {
+    catalog: directory.data ?? [],
+    catalogError: directory.error ? '目录刷新失败。' + errorText(directory.error) : '',
+    checked: directory.dataUpdatedAt ? new Date(directory.dataUpdatedAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) : '',
+    checking: directory.isFetching,
+    refresh: async () => { await directory.refetch({ cancelRefetch: false }) }
+  }
 }
 
 export function App() {
@@ -60,7 +57,7 @@ export function App() {
   const [error, fail] = useState('')
   const [busy, wait] = useState('')
   const working = useRef(false)
-  const [page, visit] = useState<Page>()
+  const [page, visit] = usePage()
   const [visited, keep] = useState<Set<string>>(new Set())
   const [project, choose] = useState('')
   const [usage] = useState(() => new Usage())
@@ -69,6 +66,7 @@ export function App() {
   const [notes, notify] = useState<Message[]>([])
   const [inbox, show] = useState(false)
   const [focus, jump] = useState<Focus>()
+  const [activityId, selectActivity] = useState('')
   const [incoming, receive] = useState<Focus>()
   const [initial, manage] = useState('')
   const [update, setUpdate] = useState('')
@@ -118,8 +116,13 @@ export function App() {
   useEffect(() => {
     let serial = 0
     const alerts = subscribe('hd-alert', note => {
+      report(note.id, 'alert', note)
       const item = { ...note, time: clock(), key: ++serial, unread: true }
       notify(list => [item, ...list].slice(0, 100))
+    }, fail)
+    const activity = subscribe('hd-monitor-focus', id => selectActivity(id), fail)
+    const issues = subscribe('hd-plugin', event => {
+      if (event.id === 'git-branch-manager' && event.event === 'state') report(event.id, 'state', event.value)
     }, fail)
     const focus = subscribe('hd-focus', message => receive({ ...message }), fail)
     const resume = subscribe('hd-resume', message => {
@@ -135,7 +138,7 @@ export function App() {
       setUpdate(status.message)
     }, fail)
     void run('load', load)
-    return () => { alerts.stop(); focus.stop(); resume.stop(); updater.stop() }
+    return () => { alerts.stop(); activity.stop(); issues.stop(); focus.stop(); resume.stop(); updater.stop() }
   }, [])
   useEffect(() => {
     document.documentElement.style.colorScheme =
@@ -175,6 +178,17 @@ export function App() {
     if (incoming && state) { receive(undefined); route(incoming) }
   }, [incoming, state])
 
+  useEffect(() => {
+    if (!activityId || !state) return
+    selectActivity('')
+    const target = tools.find(p => p.id === activityId && p.gui && p.enabled)
+    if (!target) { center(activityId); return }
+    const note = notes.find(n => n.id === activityId && n.unread)
+    show(false)
+    if (note?.data) jump({ id: target.id, data: note.data })
+    visit(toolPage(target.id))
+  }, [activityId, state, notes, tools, visit])
+
   function folder() {
     void run('folder', async () => {
       const path = await invoke('hd_select_folder')
@@ -183,7 +197,7 @@ export function App() {
   }
   if (!state) return <div className="empty boot">
     <img width={40} src={logo} alt="Harness Desk"/>
-    {error ? <><Notice error={error}/><button onClick={() => run('load', load)}><RefreshCw/>重新连接</button></>
+    {error ? <><Notice error={error}/><Button variant="outline" size="sm" onClick={() => run('load', load)}><RefreshCw/>重新连接</Button></>
       : <p role="status">正在加载工作区…</p>}
   </div>
 
@@ -201,6 +215,10 @@ export function App() {
         {nav('terminal', '终端', <SquareTerminal/>, () => visit('terminal'), !!running)}
       </div>
       {nav('plugins', '插件', <Blocks/>, () => center(), !!changes.length)}
+      <button type="button" aria-label="打开动态侧窗" title="打开动态侧窗"
+        onClick={() => { void invoke('monitor_open').catch(e => fail(errorText(e))) }}>
+        <Radio/><span className="truncate">动态</span>
+      </button>
       {nav('settings', '设置', <Settings2/>, () => visit('settings'))}
       <button type="button" title={'消息中心（' + unread + ' 条未读）'} aria-label={'消息中心，' + unread + ' 条未读'} aria-pressed={inbox} onClick={() => show(true)}>
         <Bell/><span className="truncate">消息</span>{!!unread && <i/>}
@@ -212,13 +230,13 @@ export function App() {
         <button className="plain folder" title={project || '选择项目目录'} onClick={folder} disabled={!!busy}>
           <FolderOpen/><span className="truncate">{project || (active === 'terminal' && state.home) || '选择项目'}</span>
         </button>
-        {project && <button className="icon" aria-label="清除项目筛选" onClick={() => choose('')}><X/></button>}
+        {project && <Button variant="ghost" size="icon" className="icon" aria-label="清除项目筛选" onClick={() => choose('')}><X/></Button>}
         <div className="grow"/>
         {current && <>
-          <button className="plain" onClick={() => launch(current)}><SquareTerminal/>在终端打开</button>
-          <button className="icon" title="重新载入插件" onClick={() => reload(previous => ({
+          <Button variant="ghost" size="sm" className="plain" onClick={() => launch(current)}><SquareTerminal/>在终端打开</Button>
+          <Button variant="ghost" size="icon" className="icon" title="重新载入插件" onClick={() => reload(previous => ({
             ...previous, [current.id]: (previous[current.id] || 0) + 1
-          }))}><RefreshCw/></button>
+          }))}><RefreshCw/></Button>
         </>}
       </header>}
       <Notice error={error} dismiss={() => fail('')}/>
@@ -249,6 +267,7 @@ export function App() {
       <div className="sheet-body">
         {!notes.length && <div className="empty compact"><Bell/>暂无消息</div>}
         {notes.map(note => <button key={note.key} className="message row" onClick={() => {
+          if (!notes.some(n => n.id === note.id && n.unread && n.key !== note.key)) report(note.id, 'clear')
           notify(all => all.map(item => item.key === note.key ? { ...item, unread: false } : item))
           route(note)
         }}>
@@ -257,8 +276,10 @@ export function App() {
           <small>{note.time}</small>{note.unread && <i/>}<ChevronRight/>
         </button>)}
       </div>
-      <footer><button disabled={!unread} onClick={() => notify(all => all.map(item => ({ ...item, unread: false })))}>
-        全部已读</button><button onClick={() => show(false)}>关闭</button></footer>
+      <footer><Button variant="outline" disabled={!unread} onClick={() => {
+        for (const id of new Set(notes.filter(n => n.unread).map(n => n.id))) report(id, 'clear')
+        notify(all => all.map(item => ({ ...item, unread: false })))
+      }}>全部已读</Button><Button onClick={() => show(false)}>关闭</Button></footer>
     </Dialog>}
   </div>
 }

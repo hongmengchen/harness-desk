@@ -10,6 +10,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+        with:
+          version: 11.27.0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -28,7 +31,7 @@ jobs:
           }
       - name: Validate manifests, native CLI and PTY
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
+          pnpm install --frozen-lockfile --ignore-scripts
           if($LASTEXITCODE){throw 'Dependencies'}
           $files=Get-ChildItem packages -Filter '*-plugin.zip'
           node scripts/verify-terminal-package.cjs @($files.FullName)
@@ -38,7 +41,10 @@ jobs:
           $p=Start-Process $setup -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru
           if($p.ExitCode){throw 'Install failed'}
           $env:DESK=(Get-ChildItem "$env:LOCALAPPDATA\Programs" -Filter 'Harness Desk.exe' -Recurse|Select-Object -First 1).FullName
-          npm install --prefix "$env:RUNNER_TEMP\probe" --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+          $probe = Join-Path $env:RUNNER_TEMP 'probe'
+          New-Item -ItemType Directory -Path $probe -Force | Out-Null
+          Set-Content -LiteralPath (Join-Path $probe 'package.json') -Value '{"private":true}'
+          pnpm --dir $probe add --save-exact --ignore-scripts playwright-core@1.58.2
           if($LASTEXITCODE){throw 'Playwright'}
           $env:NODE_PATH="$env:RUNNER_TEMP\probe\node_modules"
           node scripts/installed-terminal-ci.cjs
