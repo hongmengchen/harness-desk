@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Harness Connect</title>
+  <rect x="6" y="6" width="244" height="244" rx="56" fill="#2856BD"/>
+  <g stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m139 77 13-13a31 31 0 0 1 44 44l-37 37a31 31 0 0 1-44 0"/>
+    <path d="m117 179-13 13a31 31 0 0 1-44-44l37-37a31 31 0 0 1 44 0"/>
+  </g>
+</svg>

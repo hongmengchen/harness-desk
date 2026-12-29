@@ -13,6 +13,7 @@ export const tools: Record<string, string> = {
   'harness-sessions': '会话',
   'git-branch-manager': 'Git 分支',
   'harness-local': '本地服务',
+  'harness-connect': '设备互联',
   'kube-token': 'Kubernetes',
   'npm-token': 'npm',
   'argo-token': 'Argo CD',
