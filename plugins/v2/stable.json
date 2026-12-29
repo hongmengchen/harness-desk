@@ -50,8 +50,8 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.3.0",
-    "sha256": "aa2c8d11fb3f115adcf94b01c12ab2594f174e555dbbb5f0b2280ed0d238035e",
+    "version": "2.3.1",
+    "sha256": "2536be1898e63ed68bc76a3fd31cb18526b5f7204a0627878af15500d447a522",
     "permissions": [
       "history",
       "dialogs",
@@ -63,7 +63,8 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "笔记新增「关联 → 其他设备」。配合 Harness Connect 可查看、编辑来源设备的笔记，访问端只保存引用。"
+    "notes": "修复设备互联默认端口冲突导致远程笔记服务无法启动的问题。请配合 Harness Connect 2.0.1 或更高版本使用。",
+    "label": "会话"
   },
   {
     "id": "git-branch-manager",
