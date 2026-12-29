@@ -50,19 +50,20 @@
   {
     "id": "harness-sessions",
     "name": "Harness Sessions",
-    "version": "2.2.0",
-    "sha256": "c2f2056c11160c2d1d5e7c2e0c9bf154683f6c445d50d3f6fd2291c7d078ca7f",
+    "version": "2.3.0",
+    "sha256": "aa2c8d11fb3f115adcf94b01c12ab2594f174e555dbbb5f0b2280ed0d238035e",
     "permissions": [
       "history",
       "dialogs",
       "git",
       "copy",
-      "external"
+      "external",
+      "lan"
     ],
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "点待办前的六点手柄可选「已取消」。原文和子任务保留，已取消项不再提醒，不计入完成率，随时可恢复。"
+    "notes": "笔记新增「关联 → 其他设备」。配合 Harness Connect 可查看、编辑来源设备的笔记，访问端只保存引用。"
   },
   {
     "id": "git-branch-manager",
