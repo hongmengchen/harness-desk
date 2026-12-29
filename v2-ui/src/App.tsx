@@ -69,10 +69,12 @@ export function App() {
   const [activityId, selectActivity] = useState('')
   const [incoming, receive] = useState<Focus>()
   const [initial, manage] = useState('')
+  const [focusUpdate, setFocusUpdate] = useState(false)
   const [update, setUpdate] = useState('')
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>()
   const [revision, reload] = useState<Record<string, number>>({})
   const directory = useDirectory(!!state)
+  useEffect(() => { if (page !== 'settings') setFocusUpdate(false) }, [page])
   const foreground = useSyncExternalStore(watchVisibility, visible)
   const tools = state?.plugins ?? []
   const enabled = tools.filter(p => p.enabled)
@@ -245,8 +247,8 @@ export function App() {
           <PluginFrame key={frameKey(p) + ':' + (revision[p.id] || 0)} plugin={p}
             active={p.id === current?.id} foreground={foreground} project={project} theme={state.settings.theme} focus={focus}/>)}
         <Console usage={usage} active={active === 'terminal'} request={terminal} cwd={cwd} tools={enabled} count={count}/>
-        {active === 'plugins' && <Plugins usage={usage} key={initial} {...actions} {...directory} index={index} initial={initial} plugins={tools} open={open}/>}
-        {active === 'settings' && <Preferences {...actions} settings={state.settings} update={update} setUpdate={setUpdate} updateStatus={updateStatus}
+        {active === 'plugins' && <Plugins showDeskUpdate={() => { setFocusUpdate(true); visit('settings') }} usage={usage} key={initial} {...actions} {...directory} index={index} initial={initial} plugins={tools} open={open}/>}
+        {active === 'settings' && <Preferences {...actions} focusUpdate={focusUpdate} settings={state.settings} update={update} setUpdate={setUpdate} updateStatus={updateStatus}
           changed={settings => set(previous => previous && { ...previous, settings })}/>}
       </div>
     </main>

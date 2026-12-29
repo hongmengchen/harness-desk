@@ -8,12 +8,13 @@ import { ReleaseNotes } from './ReleaseNotes'
 import { version } from '../package.json'
 
 type Props = Actions & {
+  focusUpdate: boolean
   settings: Settings; update: string; setUpdate: (message: string) => void
   updateStatus?: UpdateStatus
   changed: (settings: Settings) => void
 }
 
-export function Preferences({ settings, changed, update, setUpdate, updateStatus, busy, run, error }: Props) {
+export function Preferences({ focusUpdate, settings, changed, update, setUpdate, updateStatus, busy, run, error }: Props) {
   const [preview, show] = useState<ImportSource[]>()
   const [selected, select] = useState<string[]>([])
   const [imported, report] = useState('')
@@ -95,6 +96,7 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
       })}>{busy?'核验或卸载中…':'确认备份并卸载'}</Button>}</footer>
     </Dialog>}
     <h3>应用更新</h3>
+    {focusUpdate && <p>请先保存工作。更新并重启 Harness Desk 后，返回插件中心安装或更新插件。</p>}
     <div className="setting row wrap">
       <img src={logo} width={36} alt=""/>
       <div className="grow"><strong>Harness Desk</strong> <small>v{version}{updateStatus?.version && updateStatus.version !== version ? ` → v${updateStatus.version}` : ''}</small>
@@ -102,7 +104,7 @@ export function Preferences({ settings, changed, update, setUpdate, updateStatus
           {updateStatus?.percent !== undefined && `（${updateStatus.percent}%）`}</p>
         {updateStatus?.percent !== undefined && <progress className="update-progress" aria-label="应用更新进度" max={100} value={updateStatus.percent}/>}
       </div>
-      <Button variant="outline" size="sm" disabled={!!busy || ['checking','downloading','installing'].includes(updateStatus?.state || '')} onClick={() => run('update', async () => {
+      <Button variant="outline" size="sm" autoFocus={focusUpdate} disabled={!!busy || ['checking','downloading','installing'].includes(updateStatus?.state || '')} onClick={() => run('update', async () => {
         setUpdate(await invoke('hd_update') || '服务未返回更新信息。')
       })}><RefreshCw className={busy === 'update' || ['checking','downloading','installing'].includes(updateStatus?.state || '') ? 'spin' : ''}/>
         {updateStatus?.state === 'error' ? '重试更新' : updateStatus?.state === 'ready' ? '已准备重启' : '检查更新'}</Button>

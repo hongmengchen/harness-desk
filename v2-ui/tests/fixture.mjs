@@ -21,8 +21,9 @@ export async function launch() {
 }
 
 // No HTTP listener, installed plugin, real shell or existing browser profile.
-function mockHost({ initialFailure, encodedPath }) {
+function mockHost({ initialFailure, encodedPath, catalog, autoUpdate }) {
   if (window !== top) return
+  if (autoUpdate !== undefined) localStorage.setItem('hd-auto-update-plugins', String(autoUpdate))
   const listeners = new Map()
   const plugins = [
     ['git-branch-manager', 'Git Branch Manager', '分支'],
@@ -64,7 +65,7 @@ function mockHost({ initialFailure, encodedPath }) {
             return null
           }
           case 'hd_state': return structuredClone(state)
-          case 'hd_catalog': return [
+          case 'hd_catalog': return catalog ?? [
             { id: 'git-branch-manager', name: 'Git Branch Manager', version: '2.1.0',
               permissions: ['project.read','project.write'], notes: '新增远程检查。\n修复更新提示。' },
             { id: 'skill-stats', name: 'Skill Stats', version: '1.0.2' },
@@ -113,7 +114,7 @@ const frame = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"></h
   send({type:'hd:call', requestId:0, id:'fake', method:'init', args:[]})
   </script></body></html>`
 
-export async function setup(t, browser, { pet = false, activity = false, initialFailure = false, encodedPath, width = 860, height = 560 } = {}) {
+export async function setup(t, browser, { pet = false, activity = false, initialFailure = false, encodedPath, catalog, autoUpdate, width = 860, height = 560 } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, locale: 'zh-CN', serviceWorkers: 'block' })
   const page = await context.newPage()
   page.setDefaultTimeout(4500)
@@ -152,7 +153,7 @@ export async function setup(t, browser, { pet = false, activity = false, initial
     const type = { js: 'text/javascript', css: 'text/css', png: 'image/png', html: 'text/html' }[path.split('.').pop()]
     return route.fulfill({ contentType: type, body: await readFile(path) })
   })
-  await page.addInitScript(mockHost, { initialFailure, encodedPath })
+  await page.addInitScript(mockHost, { initialFailure, encodedPath, catalog, autoUpdate })
   await page.goto('https://tauri.localhost/index.html' + (pet ? '?pet=1' : activity ? '?activity=1' : ''))
   return page
 }

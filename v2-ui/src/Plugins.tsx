@@ -9,9 +9,11 @@ import { invoke, type Check as Result, type Entry, type Plugin } from './host'
 import { Dialog, Notice, Switch, type Actions } from './shared'
 import { describeResult, useAutoUpdateResult, useAutoUpdateSetting } from './autoUpdate'
 import { ReleaseNotes } from './ReleaseNotes'
+import { version as deskVersion } from '../package.json'
 import './plugins.css'
 
 type Props = Actions & {
+  showDeskUpdate: () => void
   usage: Usage
   plugins: Plugin[]
   catalog: Entry[]
@@ -31,6 +33,11 @@ function newer(entry?: Entry, installed?: Plugin) {
   return !!next && !!current && gt(next, current)
 }
 
+function requirement(entry: Entry) {
+  const min = valid(entry.minDeskVersion)
+  return min && gt(min, deskVersion) ? '需 HD ' + min + ' 或更高版本' : '需更新 HD'
+}
+
 function hasExtraPermissions(entry?: Entry, installed?: Plugin) {
   if (!entry || !installed) return false
   const current = new Set(installed.permissions ?? [])
@@ -40,7 +47,12 @@ function hasExtraPermissions(entry?: Entry, installed?: Plugin) {
 export function indexPlugins(plugins: Plugin[], catalog: Entry[]) {
   const entries = new Map(catalog.map(t => [t.id, t]))
   const installed = new Map(plugins.map(t => [t.id, t]))
-  const upgrades = new Set(plugins.filter(t => newer(entries.get(t.id), t)).map(t => t.id))
+  // Quick, batch and automatic updates all use this set. An older installed
+  // version stays usable while the catalogue advertises a newer host requirement.
+  const upgrades = new Set(plugins.filter(t => {
+    const entry = entries.get(t.id)
+    return !entry?.requiresDeskUpdate && newer(entry, t)
+  }).map(t => t.id))
   const updates = plugins.filter(t => !t.locked && upgrades.has(t.id))
   return { entries, installed, upgrades, updates }
 }
@@ -72,7 +84,7 @@ export function Plugins(props: Props) {
   const [batch, setBatch] = useState<BatchState | null>(null)
   const { entries, installed, upgrades, updates } = props.index
   const list = filter === '已安装' ? plugins : filter === '发现' ? catalog : updates
-  const results = list.filter(t => [t.id, t.name, installed.get(t.id)?.contributes?.label].join(' ')
+  const results = list.filter(t => [t.id, t.name, entries.get(t.id)?.label, installed.get(t.id)?.contributes?.label].join(' ')
     .toLowerCase().includes(query.trim().toLowerCase()))
   const selectedItem = selected && (installed.get(selected) || entries.get(selected))
 
@@ -82,6 +94,7 @@ export function Plugins(props: Props) {
   })
 
   async function installOne(id: string, version: string) {
+    if (entries.get(id)?.requiresDeskUpdate) return false
     setUpdatingId(id)
     const ok = await run('plugin-update', () => invoke('hd_install', { id, version }), id)
     setUpdatingId('')
@@ -179,6 +192,7 @@ export function Plugins(props: Props) {
     </div>}
     {results.map(item => {
       const p = installed.get(item.id), entry = entries.get(item.id), upgrade = upgrades.has(item.id)
+      const blocked = entry?.requiresDeskUpdate && (!p || newer(entry, p) || p.error)
       const running = inUse.has(item.id)
       const extraPerm = hasExtraPermissions(entry, p)
       const isUpdating = updatingId === item.id
@@ -189,11 +203,12 @@ export function Plugins(props: Props) {
         <div className="grow">
           <div className="row wrap"><strong>{item.name}</strong>{p?.builtin && <span className="tag">内置</span>}
             {p?.locked && <span className="tag">已锁定</span>}
+            {blocked && <span className="tag tag-warn">{requirement(entry)}</span>}
             {extraPerm && upgrade && <span className="tag tag-warn">新增权限</span>}
           </div>
           <div className="row wrap meta tabular">
             <span>v{p?.version ?? item.version}</span>
-            {upgrade && <span className="accent row"><ArrowRight size={13}/>v{entry?.version}</span>}
+            {(upgrade || (p && blocked)) && <span className="accent row"><ArrowRight size={13}/>v{entry?.version}</span>}
             {p && <span>{p.enabled ? '已启用' : '已停用'}</span>}
             {p?.contributes?.background && <span>后台服务</span>}
             {p?.error && <span className="warning">{p.error}</span>}
@@ -209,9 +224,10 @@ export function Plugins(props: Props) {
             : isDone ? <><Check size={13}/>已更新</>
             : <>更新</>}
         </Button>}
-        <Button variant="outline" size="sm" className={!p || (upgrade && !p.locked && !running && extraPerm) ? 'primary' : ''}
+        {blocked && !p && <Button variant="default" size="sm" className="primary" disabled={!!busy} onClick={props.showDeskUpdate}>更新 HD</Button>}
+        <Button variant="outline" size="sm" className={(!p && !blocked) || (upgrade && p && !p.locked && !running && extraPerm) ? 'primary' : ''}
           onClick={() => select(item.id)} aria-label={'管理 ' + item.name}>
-          {!p ? '安装' : extraPerm && upgrade ? '审核更新' : '管理'}<ChevronRight/>
+          {!p ? (blocked ? '详情' : '安装') : extraPerm && upgrade ? '审核更新' : '管理'}<ChevronRight/>
         </Button>
       </section>
     })}
@@ -220,17 +236,19 @@ export function Plugins(props: Props) {
   </article>
 }
 
-function Details({ p, entry, busy, run, close, error, running }: Actions & {
+function Details({ p, entry, busy, run, close, error, running, showDeskUpdate }: Actions & {
+  showDeskUpdate: () => void
   running: boolean; p?: Plugin; entry?: Entry; close: () => void
 }) {
   const [op, confirm] = useState<Operation>()
   const [check, result] = useState<Result>()
   const [diagnosticsStatus, setDiagnosticsStatus] = useState('')
   const { id, name } = (p ?? entry)!
-  const canInstall = !!entry && (!p || (newer(entry, p) && !p.locked))
+  const blocked = entry?.requiresDeskUpdate && (!p || newer(entry, p) || p.error)
+  const canInstall = !!entry && !entry.requiresDeskUpdate && (!p || (newer(entry, p) && !p.locked))
   const current = p?.permissions ?? []
   const next = entry?.permissions ?? []
-  const extra = canInstall ? next.filter(value => !current.includes(value)) : []
+  const extra = canInstall || blocked ? next.filter(value => !current.includes(value)) : []
   async function apply(action: Operation) {
     const ok = await run(action === 'update' ? 'plugin-update' : action, () => {
       if (action === 'uninstall') return invoke('hd_uninstall', { id })
@@ -250,6 +268,9 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
         <p className="tabular">{p ? (p.builtin ? '内置' : '已安装') + ' v' + p.version : '尚未安装'}
           {entry && <span>　目录 v{entry.version}</span>}</p></div>
       </div>
+      {blocked && <p className="warning" role="status">
+        {requirement(entry)}，当前 HD {deskVersion}。{p && p.enabled ? '已安装的版本仍可使用。' : '更新并重启后即可重新检查安装条件。'}
+      </p>}
       {p && <>
         <div className="setting row"><div className="grow"><strong>锁定当前版本</strong>
           <p>锁定后无法更新，需要先解除锁定。</p></div>
@@ -297,6 +318,7 @@ function Details({ p, entry, busy, run, close, error, running }: Actions & {
       {p && !p.builtin && <Button variant="ghost" size="sm" className="plain warning" disabled={!!busy || p.locked || running} onClick={() => confirm('uninstall')}>卸载</Button>}
       <div className="grow"/>
       {p && <Button variant="outline" size="sm" disabled={!!busy || p.locked || running} onClick={() => confirm('rollback')}>回退版本</Button>}
+      {blocked && <Button variant="default" size="sm" className="primary" disabled={!!busy} onClick={showDeskUpdate}>更新 HD</Button>}
       {canInstall && <Button variant="default" size="sm" className="primary" disabled={!!busy || running} onClick={() => confirm(p ? 'update' : 'install')}>
         {p ? '更新至' : '安装'} v{entry.version}
       </Button>}

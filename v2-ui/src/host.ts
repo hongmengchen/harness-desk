@@ -27,6 +27,9 @@ export interface Entry {
   name: string
   version: string
   notes?: string
+  label?: string
+  minDeskVersion?: string
+  requiresDeskUpdate?: boolean
   permissions?: string[]
 }
 export interface Focus { id: string; data?: unknown }
