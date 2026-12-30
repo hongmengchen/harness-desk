@@ -525,7 +525,7 @@ packages:
     os: [win32]
 
   '@hongmengchen/harness-core@https://codeload.github.com/hongmengchen/harness-core/tar.gz/e57158b3425429dea6d5b87e38ddedb8934605ff':
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/hongmengchen/harness-core/tar.gz/e57158b3425429dea6d5b87e38ddedb8934605ff}
+    resolution: {gitHosted: true, integrity: sha512-nPQPebIZvz/jWW0m/x1ScP9P4jGEQ4BCWSdP31u7oUL93Js6LOU2j4JT9Y87WzD7Z8kZJYsHANGy6xitqvgp0g==, tarball: https://codeload.github.com/hongmengchen/harness-core/tar.gz/e57158b3425429dea6d5b87e38ddedb8934605ff}
     version: 0.1.0
 
   '@isaacs/nonrecursive-glob-match@1.1.13':
@@ -1219,7 +1219,7 @@ packages:
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
-    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version.
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-agent@3.0.0:
     resolution: {integrity: sha512-PT6XReJ+D07JvGoxQMkT6qji/jVNfX/h364XHZOWeRzy64sSFr+xJ5OX7LI3b4MPQzdL4H8Y8M0xzPpsVMwA8Q==}
