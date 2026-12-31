@@ -129,9 +129,9 @@
     "id": "harness-gc",
     "name": "Harness GC",
     "label": "工作区清理",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "minDeskVersion": "2.3.1",
-    "sha256": "97d7b18a9cf029ad0e3ad7ff08a370812e8555b8ee5775532fa53b43bf847455",
+    "sha256": "05a4c0e8e4e0246e86a6ddec0943d99dc023a2ea7c1cddd2e95bd80683387b9c",
     "permissions": [
       "filesystem",
       "git",
@@ -141,6 +141,6 @@
     "protocol": 2,
     "platform": "win32-x64",
     "builtin": false,
-    "notes": "按需扫描 Agent 工作树、项目产物和临时缓存，查看共享空间与阻断原因，核对目录后再清理。"
+    "notes": "加快 Windows 大型工作区扫描，实时显示扫描阶段、已用时间、文件和目录条目数与目标进度。"
   }
 ]
