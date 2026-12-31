@@ -1,4 +1,4 @@
-import { Package } from 'lucide-react'
+import { HardDrive, Package } from 'lucide-react'
 import branches from './brand/git-branch-manager.svg'
 import sessions from './brand/harness-sessions.svg'
 import connect from './brand/harness-connect.svg'
@@ -13,6 +13,7 @@ const marks = new Map([
   ['harness-connect', connect], ['argo-token', argo], ['kube-token', kube], ['npm-token', npm]
 ])
 export function Mark({ id, size = 22 }: { id: string; size?: number }) {
+  if (id === 'harness-gc') return <HardDrive size={size} aria-hidden="true" />
   const src = marks.get(id)
   return src ? <img src={src} alt="" width={size} height={size}/> : <Package size={size}/>
 }
