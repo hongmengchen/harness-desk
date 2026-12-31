@@ -124,5 +124,23 @@
     "notes": "设备改名后已配对列表自动更新，重新连通后补上最新名称。请在两台设备同时更新会话工具至 2.4.0。",
     "label": "设备互联",
     "minDeskVersion": "2.2.0"
+  },
+  {
+    "id": "harness-gc",
+    "name": "Harness GC",
+    "label": "工作区清理",
+    "version": "0.1.0",
+    "minDeskVersion": "2.3.1",
+    "sha256": "97d7b18a9cf029ad0e3ad7ff08a370812e8555b8ee5775532fa53b43bf847455",
+    "permissions": [
+      "filesystem",
+      "git",
+      "history",
+      "trash"
+    ],
+    "protocol": 2,
+    "platform": "win32-x64",
+    "builtin": false,
+    "notes": "按需扫描 Agent 工作树、项目产物和临时缓存，查看共享空间与阻断原因，核对目录后再清理。"
   }
 ]
